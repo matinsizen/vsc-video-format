@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VSC Player Installation — Windows Installer, .vsc File Association</title>
-<meta name="description" content="Install VSC Player on Windows: bootstrap installer (≤10 MB), .vsc file association, dedicated icons, keyboard-driven playback, deterministic video export. Development setup on any OS.">
-<meta name="keywords" content="vsc player installation, vsc file association, open vsc file, single file video player, document player download">
-<link rel="canonical" href="https://matinsizen.github.io/vsc/player-install.html">
+<title>VSC File Format Specification v1.0 — Manifest, Assets, Time Contract</title>
+<meta name="description" content="The official VSC 1.0 format specification: document anatomy, manifest fields, asset registry encodings, the deterministic render contract, self-containment rules and diagnostic codes.">
+<meta name="keywords" content="vsc file format specification, single file format spec, html document format, deterministic rendering contract">
+<link rel="canonical" href="https://matinsizen.github.io/vsc-video-format/format-spec.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VSC">
-<meta property="og:title" content="VSC Player Installation — Windows Installer, .vsc File Association">
-<meta property="og:description" content="Install VSC Player on Windows: bootstrap installer (≤10 MB), .vsc file association, dedicated icons, keyboard-driven playback, deterministic video export. Development setup on any OS.">
-<meta property="og:image" content="https://matinsizen.github.io/vsc/assets/github-preview.png">
-<meta property="og:url" content="https://matinsizen.github.io/vsc/player-install.html">
+<meta property="og:title" content="VSC File Format Specification v1.0 — Manifest, Assets, Time Contract">
+<meta property="og:description" content="The official VSC 1.0 format specification: document anatomy, manifest fields, asset registry encodings, the deterministic render contract, self-containment rules and diagnostic codes.">
+<meta property="og:image" content="https://matinsizen.github.io/vsc-video-format/assets/github-preview.png">
+<meta property="og:url" content="https://matinsizen.github.io/vsc-video-format/format-spec.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="VSC Player Installation — Windows Installer, .vsc File Association">
-<meta name="twitter:description" content="Install VSC Player on Windows: bootstrap installer (≤10 MB), .vsc file association, dedicated icons, keyboard-driven playback, deterministic video export. Development setup on any OS.">
-<meta name="twitter:image" content="https://matinsizen.github.io/vsc/assets/github-preview.png">
+<meta name="twitter:title" content="VSC File Format Specification v1.0 — Manifest, Assets, Time Contract">
+<meta name="twitter:description" content="The official VSC 1.0 format specification: document anatomy, manifest fields, asset registry encodings, the deterministic render contract, self-containment rules and diagnostic codes.">
+<meta name="twitter:image" content="https://matinsizen.github.io/vsc-video-format/assets/github-preview.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23171F42'/%3E%3Cpath d='M22 26 H 32' stroke='%236366F1' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M42 38 H 32' stroke='%2322D3EE' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M26 24 L 38 32 L 26 40 Z' fill='%234F7BE8'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -25,14 +25,14 @@
  "name": "VSC — Visual Self-Contained Computing",
  "applicationCategory": "DeveloperApplication",
  "operatingSystem": "Windows 10/11 (Player), any (Node.js)",
- "description": "Install VSC Player on Windows: bootstrap installer (≤10 MB), .vsc file association, dedicated icons, keyboard-driven playback, deterministic video export. Development setup on any OS.",
+ "description": "The official VSC 1.0 format specification: document anatomy, manifest fields, asset registry encodings, the deterministic render contract, self-containment rules and diagnostic codes.",
  "offers": {
   "@type": "Offer",
   "price": "0",
   "priceCurrency": "USD"
  },
  "license": "https://opensource.org/licenses/MIT",
- "url": "https://matinsizen.github.io/vsc/"
+ "url": "https://matinsizen.github.io/vsc-video-format/"
 }
 </script>
 <style>
@@ -84,6 +84,7 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
 <header class="site"><div class="wrap">
   <a class="logo" href="index.html"><svg viewBox="0 0 512 512" aria-hidden="true"><rect x="16" y="16" width="480" height="480" rx="112" fill="#171F42"/><path d="M148 168 H 236" stroke="#6366F1" stroke-width="30" stroke-linecap="round"/><path d="M148 168 V 256" stroke="#6366F1" stroke-width="30" stroke-linecap="round"/><path d="M364 344 H 276" stroke="#22D3EE" stroke-width="30" stroke-linecap="round"/><path d="M364 344 V 256" stroke="#22D3EE" stroke-width="30" stroke-linecap="round"/><path d="M226 206 L 306 256 L 226 306 Z" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs></svg><span>VSC</span></a>
   <nav class="top">
+    <a href="player.html" style="color:var(--accent2);font-weight:700">Web Player</a>
     <a href="what-is-vsc.html">What is VSC</a>
     <a href="render-html-to-mp4.html">Render to MP4</a>
     <a href="ai-agents-video.html">AI Agents</a>
@@ -92,29 +93,48 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
   </nav>
 </div></header>
 <main>
-<div class="wrap" style="padding-top:14px;color:var(--muted);font-size:13.5px"><a href="index.html">VSC</a> › Install</div>
+<div class="wrap" style="padding-top:14px;color:var(--muted);font-size:13.5px"><a href="index.html">VSC</a> › Format spec</div>
 <div class="wrap">
-  <h1>Install VSC Player</h1>
-  <h2>Windows</h2>
-  <ol>
-    <li>Download <code>VSC-Player-Setup-1.0.0.exe</code> from
-        <a href="https://github.com/matinsizen/vsc-video-format/releases">Releases</a> and verify the SHA-256.</li>
-    <li>Run the setup — it downloads the Chromium runtime during installation (shown as progress).</li>
-    <li>Double-click any <code>.vsc</code> file: it opens in VSC Player with a dedicated document icon.</li>
-  </ol>
-  <p>The uninstaller removes the association cleanly.</p>
-  <h2>macOS / Linux (from source)</h2>
-  <pre><code>git clone https://github.com/matinsizen/vsc-video-format &amp;&amp; cd vsc
-npm install
-npm run player:start</code></pre>
-  <h2>Using the Player</h2>
+  <h1>VSC Format Specification — v1.0</h1>
+  <p>Status: <strong>Stable</strong> · normative source:
+  <a href="https://github.com/matinsizen/vsc-video-format/blob/main/docs/spec/VSC-FORMAT-SPEC.md">VSC-FORMAT-SPEC.md</a>.
+  This page is the summary; the repository spec is authoritative.</p>
+  <h2>Anatomy</h2>
+  <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;
+  &lt;script type="application/vnd.vsc.manifest+json"&gt;{ … }&lt;/script&gt;
+  &lt;script type="application/vnd.vsc.assets+json"&gt;{ … }&lt;/script&gt;  &lt;!-- optional --&gt;
+  &lt;script id="vsc-runtime"&gt;/*! VSC Runtime … */&lt;/script&gt;        &lt;!-- recommended --&gt;
+&lt;/head&gt;&lt;body&gt; … &lt;script id="vsc-main"&gt;…&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
+  <h2>Manifest (required fields)</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Field</th><th>Meaning</th></tr>
+    <tr><td><code>vsc.format</code></td><td>Format version (1)</td></tr>
+    <tr><td><code>title</code></td><td>Non-empty title</td></tr>
+    <tr><td><code>width / height</code></td><td>Canonical render size (px)</td></tr>
+    <tr><td><code>frameRate</code></td><td>Export frame rate (default 60)</td></tr>
+    <tr><td><code>duration</code></td><td>Seconds, or <code>null</code> = live/interactive</td></tr>
+  </table></div>
+  <h2>Asset encodings</h2>
   <ul>
-    <li><code>Space</code> play/pause · <code>R</code> restart · <code>←/→</code> seek · <code>F11</code> presentation</li>
-    <li><code>Ctrl+E</code> export — MP4/WebM at any resolution, frame-exact</li>
-    <li><code>Ctrl+O</code> open · drag &amp; drop · double-click via file association</li>
+    <li><code>utf8</code> — text payloads verbatim (SVG, JSON, GLSL, OBJ…)</li>
+    <li><code>base64</code> — binary payloads (PNG, JPEG, WOFF2, MP4 clips…)</li>
+    <li><code>gzip+base64</code> — compressed binaries, decoded via <code>DecompressionStream</code></li>
   </ul>
-  <p>Documents run sandboxed with a strict CSP: no network, no Node, no filesystem —
-  just the document, executing like a browser tab.</p>
+  <p>Every entry carries <code>mime</code>, <code>size</code> and a SHA-256 checksum of the decoded
+  bytes, so corruption is detectable.</p>
+  <h2>Deterministic render contract</h2>
+  <p>The host sets <code>window.__VSC_RENDER_MODE__</code> before scripts run and advances frames
+  with <code>vsc.__step(t)</code>; the runtime re-drives <code>requestAnimationFrame</code> from that
+  virtual clock, so any document — including ones using raw rAF — renders frame-exactly.
+  Audio is rendered by the document through <code>OfflineAudioContext</code>.</p>
+  <h2>Self-containment</h2>
+  <p>External references are validation <strong>errors</strong> (strict mode) and are blocked at
+  runtime by the Player's CSP. <code>data:</code>, <code>blob:</code> and <code>vscdoc:</code> are allowed.</p>
+  <h2>Diagnostics</h2>
+  <p>All tooling reports coded problems (<code>VSC001</code>…<code>VSC070</code>) with fix hints —
+  the full table is in the
+  <a href="https://github.com/matinsizen/vsc-video-format/blob/main/docs/spec/VSC-FORMAT-SPEC.md#10-diagnostics-codes">spec</a>.</p>
 </div>
 </main>
 <footer class="site"><div class="wrap">

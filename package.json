@@ -25,8 +25,7 @@
     "verify:sizes": "node scripts/verify-sizes.mjs",
     "validate:examples": "node scripts/validate-examples.mjs",
     "player:start": "npm run start --workspace packages/player",
-    "player:test:smoke": "node packages/player/test/smoke.mjs",
-    "player:build": "npm run dist --workspace packages/player"
+    "player:test:smoke": "node packages/player/test/smoke.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

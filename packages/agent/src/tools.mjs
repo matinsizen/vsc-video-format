@@ -11,6 +11,7 @@ import { dirname, resolve } from "node:path";
 import * as core from "@vsc/core";
 import { runDocumentInBrowser, hasPuppeteer, findChromeExecutable } from "./executor.mjs";
 import { renderVideo, screenshotFrame, findFfmpeg } from "./renderer.mjs";
+import { buildPreviewHtml } from "./preview.mjs";
 
 /* ---------------------------------------------------------------- */
 /* helpers                                                          */
@@ -258,9 +259,23 @@ export const TOOLS = [
     inputSchema: { type: "object", properties: { path: { type: "string" } }, required: ["path"] }
   },
   {
+    name: "vsc_preview",
+    title: "Create an instant browser preview",
+    description:
+      "Build a self-contained preview HTML file for a .vsc document. Open it in ANY browser to watch the document live — WITHOUT headless Chromium, puppeteer or FFmpeg, and without a full video render. The document is embedded (base64) and runs in a sandboxed iframe (no network, no storage). Validation diagnostics and the manifest are included in the response and on the page.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        path: { type: "string", description: "Path to the .vsc document" },
+        outPath: { type: "string", description: "Where to write the preview HTML (default: '<document>.preview.html' next to the document)" }
+      },
+      required: ["path"]
+    }
+  },
+  {
     name: "vsc_environment",
     title: "Check rendering environment",
-    description: "Report whether a browser and FFmpeg are available, and which ones — so agents can decide between full render and preview fallback.",
+    description: "Report whether a browser and FFmpeg are available, and which ones — so agents can decide between full render and preview fallback. Preview (vsc_preview) always works: it needs no browser and no FFmpeg.",
     inputSchema: { type: "object", properties: {} }
   }
 ];
@@ -521,6 +536,34 @@ const HANDLERS = {
     return ok({ path: p, applied: fixed.applied, valid: result.valid, errors: result.errors, warnings: result.warnings });
   },
 
+  async vsc_preview(args) {
+    const { p, source } = readDoc(need(args, "path", "string"));
+    // extended mode: preview is meant for looking at documents, not for gatekeeping —
+    // external refs surface as warnings so the document still gets a playable preview.
+    const validation = core.validateDocument(source, { mode: "extended" });
+    const fileName = p.split(/[\\/]/).pop();
+    const html = buildPreviewHtml({
+      sourceBase64: Buffer.from(source, "utf8").toString("base64"),
+      docTitle: validation.manifest?.title ?? null,
+      fileName,
+      bytes: validation.stats?.bytes ?? Buffer.byteLength(source, "utf8"),
+      validation
+    });
+    const out = args.outPath ? resolve(args.outPath) : p.replace(/\.vsc$/i, "") + ".preview.html";
+    writeDocAtomic(out, html);
+    return ok({
+      path: p,
+      outPath: out,
+      bytes: statSync(out).size,
+      documentBytes: validation.stats?.bytes,
+      valid: validation.valid,
+      errors: validation.errors,
+      warnings: validation.warnings,
+      manifest: validation.manifest,
+      hint: "Open outPath in any browser (double-click) — the document plays in a sandboxed iframe. No Chromium, FFmpeg or network needed. This is a live preview, not a deterministic render; use vsc_render for frame-exact video."
+    });
+  },
+
   async vsc_environment() {
     const chrome = findChromeExecutable();
     const ffmpeg = findFfmpeg();
@@ -529,7 +572,8 @@ const HANDLERS = {
       puppeteer: hasPuppeteer(),
       ffmpeg: ffmpeg ? { bin: ffmpeg.bin, version: ffmpeg.version } : null,
       canExecute: Boolean(chrome && hasPuppeteer()),
-      canRender: Boolean(chrome && ffmpeg && hasPuppeteer())
+      canRender: Boolean(chrome && ffmpeg && hasPuppeteer()),
+      canPreview: true
     });
   }
 };

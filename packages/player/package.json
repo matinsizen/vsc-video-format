@@ -12,66 +12,10 @@
   "scripts": {
     "start": "electron .",
     "test:unit": "node --test test/",
-    "test:smoke": "node test/smoke.mjs",
-    "dist": "electron-builder --win nsis-web --x64",
-    "dist:win": "electron-builder --win nsis-web --x64",
-    "dist:dir": "electron-builder --dir"
+    "test:smoke": "node test/smoke.mjs"
   },
   "devDependencies": {
-    "electron": "33.4.11",
-    "electron-builder": "^25.1.8"
-  },
-  "build": {
-    "appId": "dev.vsc.player",
-    "productName": "VSC Player",
-    "electronVersion": "33.4.11",
-    "npmRebuild": false,
-    "copyright": "Copyright © 2026 matinsizen",
-    "directories": {
-      "output": "dist",
-      "buildResources": "build"
-    },
-    "files": [
-      "src/**/*",
-      "package.json"
-    ],
-    "asar": true,
-    "publish": {
-      "provider": "github",
-      "owner": "matinsizen",
-      "repo": "vsc-video-format"
-    },
-    "win": {
-      "target": [
-        {
-          "target": "nsis-web",
-          "arch": ["x64"]
-        }
-      ],
-      "icon": "build/icon.ico",
-      "fileAssociations": [
-        {
-          "ext": "vsc",
-          "name": "VSC Document",
-          "description": "VSC Visual Self-Contained Computing Document",
-          "icon": "build/vsc-doc.ico"
-        }
-      ]
-    },
-    "nsis": {
-      "oneClick": false,
-      "perMachine": true,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "VSC Player",
-      "uninstallDisplayName": "VSC Player ${version}",
-      "license": "build/license.txt",
-      "artifactName": "VSC-Player-Setup-${version}.${ext}"
-    },
-    "nsisWeb": {
-      "artifactName": "VSC-Player-Setup-${version}.${ext}"
-    }
+    "electron": "33.4.11"
   },
   "engines": {
     "node": ">=20.0.0"

@@ -3,6 +3,27 @@
 All notable changes to the VSC ecosystem are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), semver per package.
 
+## [Unreleased]
+
+### Changed
+
+- **Removed** — Windows installer packaging: electron-builder/NSIS config, the
+  `player:build` script, the release-workflow installer job, and the
+  `VSC-Player-Setup-*.exe` / `*.nsis.7z` release assets. The desktop Player still runs
+  from source on every OS (`npm run player:start`); watching a document needs no install
+  at all anymore — see the Web Player below.
+- **Added** — **VSC Web Player** (`player.html` on GitHub Pages): drop or pick a `.vsc`
+  file and it plays in a sandboxed iframe (no network, no storage) right in the browser;
+  the seven example documents are one click away. Nothing to install, nothing to download.
+- **Added** — **`vsc_preview` MCP tool** (the plugin's 13th tool): wraps any document into
+  a self-contained `<name>.preview.html` that plays in ANY browser — no Chromium, no
+  FFmpeg, no render pipeline. `vsc_environment` now always reports `canPreview: true`.
+- **Changed** — docs site now builds to the `/docs` Pages root
+  (`https://matinsizen.github.io/vsc-video-format/`) with corrected canonical URLs,
+  sitemap and a `.nojekyll`.
+
+[Unreleased]: https://github.com/matinsizen/vsc-video-format/compare/v1.0.0...HEAD
+
 ## [1.0.0] — 2026-12-17
 
 First public release of the complete ecosystem.

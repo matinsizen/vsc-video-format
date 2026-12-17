@@ -38,7 +38,8 @@ test("agent MCP surface exposes exactly the documented tools", async () => {
   const names = TOOLS.map((t) => t.name).sort();
   assert.deepEqual(names, [
     "vsc_asset_add", "vsc_asset_extract", "vsc_create", "vsc_edit", "vsc_environment",
-    "vsc_execute", "vsc_fix", "vsc_inspect", "vsc_read", "vsc_render", "vsc_screenshot", "vsc_validate"
+    "vsc_execute", "vsc_fix", "vsc_inspect", "vsc_preview", "vsc_read", "vsc_render",
+    "vsc_screenshot", "vsc_validate"
   ]);
   for (const t of TOOLS) {
     assert.ok(t.description.length > 20, `${t.name} documented`);
@@ -70,7 +71,9 @@ test("preview images exist for every example", () => {
 
 test("player shell UI ships with the packaged files list", () => {
   const pkg = JSON.parse(readFileSync(join(ROOT, "packages/player/package.json"), "utf8"));
-  assert.ok(pkg.build.files.includes("src/**/*"), "shell + main bundled");
+  // no electron-builder packaging anymore — the shell must simply exist on disk
+  assert.ok(existsSync(join(ROOT, "packages/player/src/shell")), "shell UI present");
+  assert.ok(existsSync(join(ROOT, "packages/player/src/main/bootstrap.cjs")), "main entry present");
   assert.ok(pkg.main.endsWith("bootstrap.cjs"));
 });
 

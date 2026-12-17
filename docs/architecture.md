@@ -81,11 +81,14 @@ and the Agent Plugin's render behave identically, and why the format needs no pr
 | Artifact | Budget | Strategy |
 | --- | --- | --- |
 | Agent Plugin package | ≤ 10 MB | zero-dep MCP server + core; browser/FFmpeg discovered at runtime |
-| Player installer | ≤ 10 MB | bootstrap installer; Chromium runtime fetched during installation |
 | VSC documents | none | single-file requirement *is* the format |
 | Video output | none | size follows resolution/duration/quality |
 
-`scripts/verify-sizes.mjs` fails the release if either distributable exceeds its budget
+There is no Player installer: documents play in the browser-based **Web Player** (deployed
+from `docs/` on GitHub Pages — no distribution artifact at all), and the desktop Player
+runs from source.
+
+`scripts/verify-sizes.mjs` fails the release if the Agent Plugin exceeds its budget
 (wired into CI and the release workflow).
 
 ## Build & test

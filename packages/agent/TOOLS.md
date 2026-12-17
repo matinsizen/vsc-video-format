@@ -79,6 +79,20 @@ capability probe (`canvas2d`, `webgl`, `webgpu`, `webaudio`, `wasm`, `decompress
 One deterministic frame: `path`, `time` (seconds), `width`, `height`, optional `outPath`
 (PNG file) — otherwise base64. Identical virtual time ⇒ byte-identical PNG.
 
+## vsc_preview
+
+Instant playable preview **without a render**: wraps the document into a self-contained
+`<name>.preview.html` (default, next to the document; override with `outPath`) that plays
+in ANY browser — no headless Chromium, no FFmpeg, no render pipeline. The document source
+is embedded base64 and executed in a sandboxed iframe (no network, no storage). The
+response carries validation diagnostics and the manifest; the page shows them too.
+This is a live preview, not the deterministic export — use `vsc_render` for video.
+
+| Argument | Type | Notes |
+| --- | --- | --- |
+| `path` | string | Document to preview (required) |
+| `outPath` | string | Where to write the preview HTML (default `<name>.preview.html`) |
+
 ## vsc_render
 
 Deterministic video export. `path`, optional `outPath` (default `<title>.mp4`),
@@ -94,5 +108,6 @@ runtime shim, adds `<title>`. Returns applied fixes + revalidation.
 ## vsc_environment
 
 Reports what the machine can do: discovered browser path, puppeteer availability,
-FFmpeg binary/version, `canExecute`, `canRender`. Check this first when planning a
-render pipeline from an agent.
+FFmpeg binary/version, `canExecute`, `canRender` — and always `canPreview: true`
+(`vsc_preview` needs nothing beyond Node). Check this first when planning a
+pipeline from an agent.

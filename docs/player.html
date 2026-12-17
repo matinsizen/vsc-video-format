@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VSC Web Player — Play .vsc Documents in Your Browser, No Install</title>
+<meta name="description" content="Open and play self-contained .vsc visual documents right in your browser: drag & drop or pick a file, or run the built-in examples. Sandboxed iframe, no upload, no network, fully offline.">
+<meta name="keywords" content="vsc web player, play vsc file online, html animation player, single file video player, browser document player">
+<link rel="canonical" href="https://matinsizen.github.io/vsc-video-format/player.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VSC">
+<meta property="og:title" content="VSC Web Player — Play .vsc Documents in Your Browser, No Install">
+<meta property="og:description" content="Open and play self-contained .vsc visual documents right in your browser: drag & drop or pick a file, or run the built-in examples. Sandboxed iframe, no upload, no network, fully offline.">
+<meta property="og:image" content="https://matinsizen.github.io/vsc-video-format/assets/github-preview.png">
+<meta property="og:url" content="https://matinsizen.github.io/vsc-video-format/player.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VSC Web Player — Play .vsc Documents in Your Browser, No Install">
+<meta name="twitter:description" content="Open and play self-contained .vsc visual documents right in your browser: drag & drop or pick a file, or run the built-in examples. Sandboxed iframe, no upload, no network, fully offline.">
+<meta name="twitter:image" content="https://matinsizen.github.io/vsc-video-format/assets/github-preview.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23171F42'/%3E%3Cpath d='M22 26 H 32' stroke='%236366F1' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M42 38 H 32' stroke='%2322D3EE' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M26 24 L 38 32 L 26 40 Z' fill='%234F7BE8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "VSC — Visual Self-Contained Computing",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Windows 10/11 (Player), any (Node.js)",
+ "description": "Open and play self-contained .vsc visual documents right in your browser: drag & drop or pick a file, or run the built-in examples. Sandboxed iframe, no upload, no network, fully offline.",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "license": "https://opensource.org/licenses/MIT",
+ "url": "https://matinsizen.github.io/vsc-video-format/"
+}
+</script>
+<style>
+:root{--ink:#0b1020;--ink2:#121a3a;--line:#263159;--text:#eef2ff;--muted:#8ea0d0;--accent:#6366f1;--accent2:#22d3ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+header.site{position:sticky;top:0;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+header.site .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--text)}
+.logo svg{width:26px;height:26px}
+nav.top{margin-left:auto;display:flex;gap:clamp(10px,2vw,22px);font-size:14px;flex-wrap:wrap}
+nav.top a{color:var(--muted)}
+nav.top a:hover{color:var(--text)}
+.hero{padding:clamp(40px,8vw,88px) 0 clamp(28px,5vw,48px);background:radial-gradient(1100px 480px at 50% -8%,rgba(99,102,241,.16),transparent 60%)}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:clamp(15px,2vw,19px);max-width:760px}
+.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;font-size:15px}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+section{padding:clamp(28px,5vw,56px) 0;border-top:1px solid rgba(38,49,89,.5)}
+h2{font-size:clamp(22px,3.4vw,32px);margin:0 0 16px}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:10px 0;max-width:76ch}
+ul,ol{padding-left:22px;max-width:76ch}
+li{margin:6px 0}
+code,pre{font-family:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;font-size:.92em}
+code{background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+pre{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto}
+pre code{background:none;border:none;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin-top:0}
+.card p{color:var(--muted);font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:14px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+th{background:var(--ink2)}
+.tablewrap{overflow-x:auto}
+img.preview{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13.5px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 512 512" aria-hidden="true"><rect x="16" y="16" width="480" height="480" rx="112" fill="#171F42"/><path d="M148 168 H 236" stroke="#6366F1" stroke-width="30" stroke-linecap="round"/><path d="M148 168 V 256" stroke="#6366F1" stroke-width="30" stroke-linecap="round"/><path d="M364 344 H 276" stroke="#22D3EE" stroke-width="30" stroke-linecap="round"/><path d="M364 344 V 256" stroke="#22D3EE" stroke-width="30" stroke-linecap="round"/><path d="M226 206 L 306 256 L 226 306 Z" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs></svg><span>VSC</span></a>
+  <nav class="top">
+    <a href="player.html" style="color:var(--accent2);font-weight:700">Web Player</a>
+    <a href="what-is-vsc.html">What is VSC</a>
+    <a href="render-html-to-mp4.html">Render to MP4</a>
+    <a href="ai-agents-video.html">AI Agents</a>
+    <a href="format-spec.html">Spec</a>
+    <a href="https://github.com/matinsizen/vsc-video-format">GitHub ↗</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap" style="padding-top:14px;color:var(--muted);font-size:13.5px"><a href="index.html">VSC</a> › Web Player</div>
+<div class="wrap">
+  <h1>▶ VSC Web Player</h1>
+  <p class="sub">Drop a <code>.vsc</code> document below — it runs sandboxed in your browser.
+  No install, no upload, no network. Or start from the built-in examples:</p>
+  <style>
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+    .chip{border:1px solid var(--line);background:var(--ink2);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;font-family:inherit}
+    .chip:hover{color:var(--text);border-color:var(--accent)}
+    .dropzone{border:2px dashed var(--line);border-radius:14px;padding:clamp(22px,5vw,40px);text-align:center;color:var(--muted);margin:14px 0;cursor:pointer;transition:border-color .15s,background .15s}
+    .dropzone:hover,.dropzone.over{border-color:var(--accent);background:rgba(99,102,241,.07)}
+    .playerbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 10px}
+    .pbtn{border:1px solid var(--line);background:var(--ink2);color:var(--text);border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+    .pbtn:hover{border-color:var(--accent)}
+    .pbtn.warn{color:#fca5a5}
+    .stagebox{position:relative;background:#05070f;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    .stagebox iframe{width:100%;height:100%;border:0;display:block;background:#05070f}
+    .stagebox.ar{aspect-ratio:16/9}
+    .infolist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;margin:16px 0}
+    .infoitem{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+    .infoitem b{display:block;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+    .diag{font-size:14px;border-radius:10px;padding:10px 14px;margin:8px 0;border:1px solid var(--line)}
+    .diag.err{border-color:#7f1d1d;background:rgba(127,29,29,.15);color:#fecaca}
+    .diag.warn{border-color:#78350f;background:rgba(120,53,15,.13);color:#fcd34d}
+    .diag.ok{border-color:#14532d;background:rgba(20,83,45,.15);color:#bbf7d0}
+    .hidden{display:none}
+  </style>
+  <div class="chips" id="demoChips"></div>
+  <div class="dropzone" id="drop">
+    <strong>Drop a .vsc file here</strong><br>or click to choose one from your device — nothing is uploaded.
+    <input type="file" id="pick" accept=".vsc,text/html" style="display:none">
+  </div>
+  <div id="diag"></div>
+  <div class="playerbar hidden" id="bar">
+    <button class="pbtn" id="btnRun">↻ Run again</button>
+    <button class="pbtn warn" id="btnStop">■ Stop</button>
+    <button class="pbtn" id="btnFs">⛶ Fullscreen</button>
+    <span style="color:var(--muted);font-size:13.5px" id="loadedName"></span>
+  </div>
+  <div class="stagebox ar hidden" id="stage"><iframe id="frame" title="VSC document preview" sandbox="allow-scripts allow-pointer-lock allow-modals allow-popups-to-escape-sandbox"></iframe></div>
+  <div class="infolist hidden" id="info"></div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:14px">This is a <strong>live preview</strong> — the
+  document's real HTML/CSS/JS executing in a sandboxed iframe with no network access. For frame-exact
+  MP4/WebM export see <a href="render-html-to-mp4.html">rendering to video</a>. If a document uses sound,
+  click once inside the frame (browser autoplay rules).</p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var DEMOS = ["01-hello-vsc","02-particle-flow","03-typography-reel","04-nebula-webgl","05-soundwave","06-interactive-dashboard","07-agent-showcase"];
+  var current = null, currentName = "";
+  var frame = document.getElementById("frame");
+  var stage = document.getElementById("stage");
+  var bar = document.getElementById("bar");
+  var info = document.getElementById("info");
+  var diag = document.getElementById("diag");
+  var drop = document.getElementById("drop");
+  var pick = document.getElementById("pick");
+  function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt) e.textContent = txt; return e; }
+  function clearDiag(){ diag.innerHTML = ""; }
+  function addDiag(cls, txt){ var d = el("div", "diag " + cls); d.textContent = txt; diag.appendChild(d); }
+  function parseManifest(src){
+    var m = src.match(/<script[^>]*type="application\/vnd\.vsc\.manifest\+json"[^>]*>([\s\S]*?)<\/script>/i);
+    if(!m) return { error: "No VSC manifest found — this does not look like a .vsc document (it may still play as plain HTML)." };
+    try { return { manifest: JSON.parse(m[1]) }; }
+    catch(e){ return { error: "Manifest is not valid JSON: " + e.message }; }
+  }
+  function quickChecks(src, mf){
+    var out = [];
+    if(!mf || !mf.vsc || typeof mf.vsc.format !== "number"){
+      out.push(["err","VSC001 — missing or malformed manifest header."]);
+    } else if(mf.vsc.format > 1){
+      out.push(["err","VSC004 — format version " + mf.vsc.format + " is newer than this player supports (v1)."]);
+    }
+    if(src.indexOf('id="vsc-runtime"') === -1) out.push(["warn","VSC030 — runtime shim missing; transport keys may not work."]);
+    var ext = src.match(/(?:src|href|poster)\s*=\s*["']https?:\/\/|url\(\s*https?:\/\/|fetch\(\s*["']https?:/ig);
+    if(ext) out.push(["warn","VSC020 — " + ext.length + " external reference(s) found; the sandbox blocks network access, so they will fail."]);
+    return out;
+  }
+  function loadSource(src, name){
+    current = src; currentName = name;
+    clearDiag();
+    var pm = parseManifest(src);
+    var mf = pm.manifest || null;
+    if(pm.error) addDiag("warn", pm.error);
+    var issues = quickChecks(src, mf);
+    for(var i = 0; i < issues.length; i++) addDiag(issues[i][0], issues[i][1]);
+    if(!issues.some(function(x){ return x[0] === "err"; })){
+      addDiag("ok", "Loaded \u201C" + (mf && mf.title ? mf.title : name) + "\u201D — running in a sandboxed iframe (no network, no storage).");
+    }
+    info.innerHTML = "";
+    var fields = [
+      ["Title", mf && mf.title],
+      ["Author", mf && mf.author],
+      ["Size", mf && (mf.width + " \u00D7 " + mf.height + (mf.responsive ? " (responsive)" : ""))],
+      ["Duration", mf && (mf.duration == null ? "live / interactive" : mf.duration + " s @ " + (mf.frameRate || 60) + " fps")],
+      ["Capabilities", mf && (mf.capabilities || []).join(", ")],
+      ["File", name]
+    ];
+    for(var j = 0; j < fields.length; j++){
+      if(!fields[j][1]) continue;
+      var box = el("div","infoitem");
+      box.appendChild(el("b", null, fields[j][0]));
+      box.appendChild(document.createTextNode(String(fields[j][1])));
+      info.appendChild(box);
+    }
+    info.classList.remove("hidden");
+    bar.classList.remove("hidden");
+    stage.classList.remove("hidden");
+    if(mf && mf.width && mf.height){
+      stage.classList.remove("ar");
+      stage.style.aspectRatio = mf.width + " / " + mf.height;
+    } else {
+      stage.classList.add("ar");
+      stage.style.aspectRatio = "";
+    }
+    run();
+    window.scrollTo({ top: Math.max(0, stage.offsetTop - 80), behavior: "smooth" });
+  }
+  function run(){ if(current) frame.srcdoc = current; }
+  function stop(){ frame.removeAttribute("srcdoc"); frame.src = "about:blank"; }
+  DEMOS.forEach(function(name){
+    var chip = el("button", "chip", name.replace(/-/g, " "));
+    chip.addEventListener("click", function(){ loadDemo(name); });
+    document.getElementById("demoChips").appendChild(chip);
+  });
+  function loadDemo(name){
+    fetch("examples/" + name + ".vsc")
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function(t){ loadSource(t, name + ".vsc"); })
+      .catch(function(e){ clearDiag(); addDiag("err", "Could not load example: " + e.message); });
+  }
+  function loadFile(f){
+    if(!f) return;
+    f.text().then(function(t){ loadSource(t, f.name); });
+  }
+  drop.addEventListener("click", function(){ pick.click(); });
+  pick.addEventListener("change", function(){ loadFile(pick.files && pick.files[0]); });
+  ["dragover","dragenter"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave","dragend"].forEach(function(ev){
+    drop.addEventListener(ev, function(){ drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    e.preventDefault(); drop.classList.remove("over");
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    loadFile(f);
+  });
+  document.getElementById("btnRun").addEventListener("click", run);
+  document.getElementById("btnStop").addEventListener("click", stop);
+  document.getElementById("btnFs").addEventListener("click", function(){
+    if(stage.requestFullscreen) stage.requestFullscreen();
+  });
+})();
+</script>
+</main>
+<footer class="site"><div class="wrap">
+  VSC — Visual Self-Contained Computing · open source under the MIT License ·
+  <a href="https://github.com/matinsizen/vsc-video-format">github.com/matinsizen/vsc-video-format</a>
+</div></footer>
+</body>
+</html>

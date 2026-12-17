@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Agent Video Generation — MCP Server & Tools | VSC Agent Plugin</title>
-<meta name="description" content="The VSC Agent Plugin gives AI coding agents 12 MCP tools to create, validate, edit, execute and render self-contained .vsc video documents — the complete agent workflow, headless.">
+<meta name="description" content="The VSC Agent Plugin gives AI coding agents 13 MCP tools to create, validate, edit, preview, execute and render self-contained .vsc video documents — the complete agent workflow, headless.">
 <meta name="keywords" content="ai agent video generation, mcp video tools, mcp server video, ai video tools, agent-driven video production">
-<link rel="canonical" href="https://matinsizen.github.io/vsc/ai-agents-video.html">
+<link rel="canonical" href="https://matinsizen.github.io/vsc-video-format/ai-agents-video.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VSC">
 <meta property="og:title" content="AI Agent Video Generation — MCP Server & Tools | VSC Agent Plugin">
-<meta property="og:description" content="The VSC Agent Plugin gives AI coding agents 12 MCP tools to create, validate, edit, execute and render self-contained .vsc video documents — the complete agent workflow, headless.">
-<meta property="og:image" content="https://matinsizen.github.io/vsc/assets/github-preview.png">
-<meta property="og:url" content="https://matinsizen.github.io/vsc/ai-agents-video.html">
+<meta property="og:description" content="The VSC Agent Plugin gives AI coding agents 13 MCP tools to create, validate, edit, preview, execute and render self-contained .vsc video documents — the complete agent workflow, headless.">
+<meta property="og:image" content="https://matinsizen.github.io/vsc-video-format/assets/github-preview.png">
+<meta property="og:url" content="https://matinsizen.github.io/vsc-video-format/ai-agents-video.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Agent Video Generation — MCP Server & Tools | VSC Agent Plugin">
-<meta name="twitter:description" content="The VSC Agent Plugin gives AI coding agents 12 MCP tools to create, validate, edit, execute and render self-contained .vsc video documents — the complete agent workflow, headless.">
-<meta name="twitter:image" content="https://matinsizen.github.io/vsc/assets/github-preview.png">
+<meta name="twitter:description" content="The VSC Agent Plugin gives AI coding agents 13 MCP tools to create, validate, edit, preview, execute and render self-contained .vsc video documents — the complete agent workflow, headless.">
+<meta name="twitter:image" content="https://matinsizen.github.io/vsc-video-format/assets/github-preview.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23171F42'/%3E%3Cpath d='M22 26 H 32' stroke='%236366F1' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M42 38 H 32' stroke='%2322D3EE' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M26 24 L 38 32 L 26 40 Z' fill='%234F7BE8'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -25,14 +25,14 @@
  "name": "VSC — Visual Self-Contained Computing",
  "applicationCategory": "DeveloperApplication",
  "operatingSystem": "Windows 10/11 (Player), any (Node.js)",
- "description": "The VSC Agent Plugin gives AI coding agents 12 MCP tools to create, validate, edit, execute and render self-contained .vsc video documents — the complete agent workflow, headless.",
+ "description": "The VSC Agent Plugin gives AI coding agents 13 MCP tools to create, validate, edit, preview, execute and render self-contained .vsc video documents — the complete agent workflow, headless.",
  "offers": {
   "@type": "Offer",
   "price": "0",
   "priceCurrency": "USD"
  },
  "license": "https://opensource.org/licenses/MIT",
- "url": "https://matinsizen.github.io/vsc/"
+ "url": "https://matinsizen.github.io/vsc-video-format/"
 }
 </script>
 <style>
@@ -84,6 +84,7 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
 <header class="site"><div class="wrap">
   <a class="logo" href="index.html"><svg viewBox="0 0 512 512" aria-hidden="true"><rect x="16" y="16" width="480" height="480" rx="112" fill="#171F42"/><path d="M148 168 H 236" stroke="#6366F1" stroke-width="30" stroke-linecap="round"/><path d="M148 168 V 256" stroke="#6366F1" stroke-width="30" stroke-linecap="round"/><path d="M364 344 H 276" stroke="#22D3EE" stroke-width="30" stroke-linecap="round"/><path d="M364 344 V 256" stroke="#22D3EE" stroke-width="30" stroke-linecap="round"/><path d="M226 206 L 306 256 L 226 306 Z" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs></svg><span>VSC</span></a>
   <nav class="top">
+    <a href="player.html" style="color:var(--accent2);font-weight:700">Web Player</a>
     <a href="what-is-vsc.html">What is VSC</a>
     <a href="render-html-to-mp4.html">Render to MP4</a>
     <a href="ai-agents-video.html">AI Agents</a>
@@ -97,15 +98,16 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
   <h1>AI agents that create and render videos</h1>
   <p>Agents write code well; they cannot hand-edit pixels. VSC makes code the source of truth
   for video — and the <strong>VSC Agent Plugin</strong> exposes the whole pipeline as MCP tools.</p>
-  <h2>The 12 tools</h2>
+  <h2>The 13 tools</h2>
   <div class="grid">
     <div class="card"><h3>Create & understand</h3><p><code>vsc_create</code>, <code>vsc_read</code>,
     <code>vsc_inspect</code>, <code>vsc_validate</code> — schema-driven creation and coded diagnostics.</p></div>
     <div class="card"><h3>Edit & embed</h3><p><code>vsc_edit</code> (targeted span edits),
     <code>vsc_asset_add</code> / <code>vsc_asset_extract</code> — iterate without regenerating.</p></div>
-    <div class="card"><h3>Verify & render</h3><p><code>vsc_execute</code> (headless smoke run),
-    <code>vsc_screenshot</code> (deterministic frame), <code>vsc_render</code> (MP4/WebM),
-    <code>vsc_fix</code>, <code>vsc_environment</code>.</p></div>
+    <div class="card"><h3>Preview, verify & render</h3><p><code>vsc_preview</code> (open in any browser —
+    no render needed), <code>vsc_execute</code> (headless smoke run), <code>vsc_screenshot</code>
+    (deterministic frame), <code>vsc_render</code> (MP4/WebM), <code>vsc_fix</code>,
+    <code>vsc_environment</code>.</p></div>
   </div>
   <h2>The workflow</h2>
   <pre><code>user request
@@ -114,6 +116,7 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
  → vsc_execute           (catch runtime errors early)
  → vsc_screenshot t=…    (self-review the look)
  → vsc_edit              (iterate on style/script)
+ → vsc_preview           (instant playable preview — no render required)
  → vsc_render            (frame-exact MP4/WebM)
  → deliver</code></pre>
   <h2>Wire it up</h2>

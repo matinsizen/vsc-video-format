@@ -70,7 +70,7 @@ test("MCP server: initialize → tools/list → tools/call round-trip", async ()
 
     const list = await client.request("tools/list");
     const names = list.result.tools.map((t) => t.name);
-    for (const expected of ["vsc_create", "vsc_read", "vsc_inspect", "vsc_validate", "vsc_edit", "vsc_asset_add", "vsc_asset_extract", "vsc_execute", "vsc_screenshot", "vsc_render", "vsc_fix", "vsc_environment"]) {
+    for (const expected of ["vsc_create", "vsc_read", "vsc_inspect", "vsc_validate", "vsc_edit", "vsc_asset_add", "vsc_asset_extract", "vsc_execute", "vsc_screenshot", "vsc_preview", "vsc_render", "vsc_fix", "vsc_environment"]) {
       assert.ok(names.includes(expected), `tool ${expected} listed`);
       const t = list.result.tools.find((x) => x.name === expected);
       assert.ok(t.description && t.description.length > 20, `${expected} has a description`);

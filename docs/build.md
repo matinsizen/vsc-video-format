@@ -19,23 +19,6 @@ cd vsc
 npm install          # installs all workspaces incl. Electron
 ```
 
-> **Sandboxed/locked-down npm setups:** some environments block package install
-> scripts, which prevents `app-builder-bin` (used by electron-builder) from
-> placing its native helper. If `npm run player:build` reports
-> `app-builder ENOENT`, install the helper binary manually at the version
-> electron-builder's `builder-util` expects (for electron-builder 25.1.8 that is
-> `5.0.0-alpha.10`) and copy it into every `app-builder-bin` copy:
->
-> ```bash
-> npm i app-builder-bin@5.0.0-alpha.10 --no-save
-> find node_modules -type d -name app-builder-bin | while read d; do
->   [ -f "$d/linux/x64/app-builder" ] || cp node_modules/app-builder-bin/linux/x64/app-builder "$d/linux/x64/"
-> done
-> ```
->
-> This is an environment quirk, not a repository requirement — on normal setups
-> `npm install` is enough.
-
 ## Common commands
 
 ```bash
@@ -54,44 +37,35 @@ PLAYWRIGHT_BROWSERS_PATH=… node scripts/generate-previews.mjs --videos  # rege
 npm run build:icons        # SVG → PNG/ICO (uses sharp)
 
 # Player
-npm run player:start       # run the Player from source
-npm run player:build       # electron-builder: Windows installer artifacts
+npm run player:start       # run the desktop Player from source
 npm run player:test:smoke  # real Electron smoke test (Xvfb on Linux)
+
+# Site
+npm run build:site         # regenerate the docs/ Pages site (+ Web Player)
 
 # Distribution
 npm run package:agent      # build the ≤10 MB Agent Plugin package
 npm run verify:sizes       # fail if any distributable exceeds its budget
 ```
 
-## Building the Windows installer
+## Playing documents without building anything
 
-```bash
-npm run player:build
-# → packages/player/dist/VSC-Player-Setup-<version>.exe  (nsis-web bootstrap)
-```
-
-electron-builder builds the NSIS bootstrap installer (small download, fetches the Chromium
-runtime during installation). Building on a Windows runner is the supported path
-(`.github/workflows/release.yml` does exactly this on every tag); cross-building from
-Linux works for most cases but a Windows runner is authoritative.
-
-The installer embeds:
-- the `.vsc` file association + document icon (`build/vsc-doc.ico`),
-- the application icon (`build/icon.ico`),
-- per-machine install with folder choice (NSIS assisted mode),
-- an uninstaller that removes the association.
+There is no packaging step for the Player — documents play directly in the browser via the
+**[Web Player](https://matinsizen.github.io/vsc-video-format/player.html)** (deployed from
+this repo's `docs/` directory on GitHub Pages), and the desktop Player runs from source
+with `npm run player:start`. For agents and CI, `vsc_preview` wraps any document into a
+self-contained `.preview.html` that plays in any browser without Chromium or FFmpeg.
 
 ## Verifying a release locally
 
 ```bash
 npm run package:agent
-npm run player:build
 npm run verify:sizes
-sha256sum packages/agent/dist/*.zip packages/player/dist/*.exe > SHA256SUMS.txt
+sha256sum packages/agent/dist/*.zip > SHA256SUMS.txt
 ```
 
-`scripts/verify-sizes.mjs` enforces the hard budgets (Agent Plugin ≤ 10 MB, Player
-installer ≤ 10 MB) and prints a size table.
+`scripts/verify-sizes.mjs` enforces the hard budget (Agent Plugin ≤ 10 MB) and prints a
+size table.
 
 ## Regenerating everything from source
 
@@ -108,7 +82,7 @@ All generated artifacts have committed sources:
 
 - `packages/core/src/` — ESM, zero dependencies, fully covered by `node:test`.
 - `packages/agent/src/` — ESM; `mcp.mjs` (protocol), `tools.mjs` (handlers + schemas),
-  `executor.mjs` (browser), `renderer.mjs` (video).
+  `preview.mjs` (browser preview builder), `executor.mjs` (browser), `renderer.mjs` (video).
 - `packages/player/src/main/` — ESM Electron main; `docserver.mjs` (vscdoc:// protocol +
   CSP), `window.mjs`, `export.mjs`, `ffmpeg.mjs`, `ipc.mjs`.
 - `packages/player/src/shell/` — the Player UI (vanilla HTML/CSS/JS).

@@ -12,10 +12,10 @@ format awareness, validation, execution and rendering.
   main script) — edits are targeted, not whole-file regenerations.
 - **Actionable diagnostics.** Coded problems (`VSCnnn`) with hints, so an agent can fix its
   own output in one loop.
-- **Full workflow, no GUI.** Create → embed → validate → execute → screenshot → render,
-  entirely headless.
+- **Full workflow, no GUI.** Create → embed → validate → execute → screenshot → preview →
+  render, entirely headless.
 
-## The 12 tools
+## The 13 tools
 
 | Tool | Purpose |
 | --- | --- |
@@ -28,9 +28,10 @@ format awareness, validation, execution and rendering.
 | `vsc_asset_extract` | Decode an embedded asset to a file or inline |
 | `vsc_execute` | Headless smoke run: console, page errors, runtime errors, capability probe |
 | `vsc_screenshot` | One deterministic frame at time `t` (PNG, file or base64) |
+| `vsc_preview` | Instant playable preview: self-contained `<name>.preview.html` for ANY browser — no Chromium/FFmpeg needed |
 | `vsc_render` | Full video export: MP4/WebM + offline audio |
 | `vsc_fix` | Auto-repair: missing manifest/shim/title |
-| `vsc_environment` | Browser + FFmpeg availability report |
+| `vsc_environment` | Browser + FFmpeg availability report (always `canPreview: true`) |
 
 ## Typical agent workflow
 
@@ -42,6 +43,7 @@ user request
    → vsc_execute             (catch runtime errors early)
    → vsc_screenshot t=…      (self-review the look)
    → vsc_edit                (iterate: replace style/script blocks)
+   → vsc_preview             (instant playable preview for the user — no render required)
    → vsc_render { outPath }  (frame-exact MP4/WebM)
    → deliver file
 ```
@@ -82,6 +84,7 @@ node packages/agent/bin/vsc-agent.mjs validate file.vsc
 | Capability | Needs | Missing it means |
 | --- | --- | --- |
 | create/read/edit/validate/fix/assets | Node ≥ 20 (nothing else) | — |
+| **preview** | **nothing beyond Node** — produces a self-contained HTML that plays in any browser | — |
 | execute / screenshot | headless Chromium (system Chrome, Chromium, Edge, or Playwright's build) + `puppeteer-core` | tools return a structured "browser not found" diagnostic |
 | render | the above + FFmpeg on PATH | `vsc_environment` reports exactly what is missing |
 
@@ -98,6 +101,7 @@ vsc-agent create clip.vsc --title "Clip" --duration 6
 vsc-agent validate clip.vsc
 vsc-agent execute clip.vsc --seconds 1
 vsc-agent screenshot clip.vsc --time 2 --out frame.png
+vsc-agent preview clip.vsc            # → clip.preview.html, plays in any browser
 vsc-agent render clip.vsc --out clip.mp4
 vsc-agent environment
 ```

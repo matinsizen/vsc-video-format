@@ -11,10 +11,10 @@ plus a Chromium-powered desktop Player and an MCP plugin for AI agents.
 [![CI](https://github.com/matinsizen/vsc-video-format/actions/workflows/ci.yml/badge.svg)](https://github.com/matinsizen/vsc-video-format/actions/workflows/ci.yml)
 ![format](https://img.shields.io/badge/format-vsc%201-blueviolet)
 ![license](https://img.shields.io/badge/license-MIT-green)
-![size](https://img.shields.io/badge/installer%20%E2%89%A410MB-verified-success)
-![tests](https://img.shields.io/badge/tests-69%2B%20automated-success)
+![player](https://img.shields.io/badge/player-runs%20in%20your%20browser-6366f1)
+![tests](https://img.shields.io/badge/tests-70%2B%20automated-success)
 
-[Downloads](#installation) · [Quick start](#quick-start) · [Format spec](docs/spec/VSC-FORMAT-SPEC.md) · [Agent tools](docs/agents.md) · [Examples](examples/README.md)
+[Web Player](https://matinsizen.github.io/vsc-video-format/player.html) · [Downloads](#installation) · [Quick start](#quick-start) · [Format spec](docs/spec/VSC-FORMAT-SPEC.md) · [Agent tools](docs/agents.md) · [Examples](examples/README.md)
 
 </div>
 
@@ -47,9 +47,9 @@ end-to-end through MCP tools.
 ```
 ┌─────────────────┐    ┌──────────────────────┐    ┌────────────────────┐
 │   VSC Format    │───▶│     VSC Player       │    │  VSC Agent Plugin  │
-│  @vsc/core      │    │  Chromium runtime,   │    │  12 MCP tools:     │
+│  @vsc/core      │    │  browser + desktop,  │    │  13 MCP tools:     │
 │  parse·validate │    │  sandboxed preview,  │    │  create·validate·  │
-│  edit·assets    │    │  MP4/WebM export     │    │  execute·render    │
+│  edit·assets    │    │  MP4/WebM export     │    │  preview·render    │
 └─────────────────┘    └──────────────────────┘    └────────────────────┘
         └──────────────── single .vsc file ────────────────────────┘
 ```
@@ -67,13 +67,15 @@ right: <a href="examples/04-nebula-webgl.vsc">04-nebula-webgl.vsc</a> (raw WebGL
   registry (`utf8` / `base64` / `gzip+base64`, SHA-256 verified), embedded runtime with a
   deterministic clock, offline audio hook, coded diagnostics. Implemented by the
   zero-dependency `@vsc/core` library.
-- **[VSC Player](docs/player.md)** — a desktop runtime (Electron/Chromium) that executes
-  documents in a **sandbox** (strict CSP, no network, no Node access), plays them with a
-  minimal professional UI, and exports them **deterministically** to video at any
-  resolution. It is a player — deliberately **not an editor**.
+- **[VSC Player](docs/player.md)** — documents execute in a **sandbox** (strict CSP, no
+  network, no Node access): instantly in the browser via the
+  **[Web Player](https://matinsizen.github.io/vsc-video-format/player.html)** (drag & drop,
+  nothing to install), or as the Electron/Chromium desktop runtime from source, which also
+  exports **deterministically** to video at any resolution. It is a player — deliberately
+  **not an editor**.
 - **[VSC Agent Plugin](docs/agents.md)** — an MCP server + CLI giving AI agents the full
-  production workflow: create → validate → execute → screenshot → edit → render. Headless,
-  structured errors, ≤ 10 MB package.
+  production workflow: create → validate → execute → screenshot → edit → preview → render.
+  Headless, structured errors, ≤ 10 MB package.
 
 ## Why deterministic export matters
 
@@ -92,14 +94,12 @@ always produces the same output, which makes renders testable and CI-friendly.
 
 ## Installation
 
-### VSC Player (Windows)
+### Nothing to install — Web Player
 
-Download `VSC-Player-Setup-1.0.0.exe` from
-[**Releases**](https://github.com/matinsizen/vsc-video-format/releases) (≤ 10 MB bootstrap installer;
-the Chromium runtime downloads during installation). The installer registers the `.vsc`
-file association and a dedicated document icon; the uninstaller removes them.
-
-> Development (any OS): `git clone` → `npm install` → `npm run player:start`.
+Open the **[VSC Web Player](https://matinsizen.github.io/vsc-video-format/player.html)**,
+drag any `.vsc` file onto it (or pick one), and it plays in a sandboxed iframe in your
+browser — no upload, no network, no install. The seven example documents load with one
+click. The desktop Player needs no download either: it runs from source on any OS.
 
 ### VSC Agent Plugin
 
@@ -113,22 +113,27 @@ MCP client configuration (Claude Desktop, Cline, Continue, any MCP client):
 { "mcpServers": { "vsc": { "command": "vsc-agent-mcp" } } }
 ```
 
-Requirements: Node ≥ 20 always; a Chromium browser + FFmpeg **only** for execute/render
-(discovery is automatic; `vsc_environment` reports exactly what is available).
+Requirements: Node ≥ 20 always. **Preview needs nothing else** (`vsc_preview` produces a
+self-contained HTML that plays in any browser); a Chromium browser + FFmpeg are only
+needed for execute/render (discovery is automatic; `vsc_environment` reports exactly what
+is available).
 
 ### No install at all
 
 ```bash
 npx @vsc/agent-mcp validate my-video.vsc
-npx @vsc/agent-mcp render my-video.vsc --out out.mp4
+npx @vsc/agent-mcp preview  my-video.vsc     # instant browser preview
+npx @vsc/agent-mcp render   my-video.vsc --out out.mp4
 ```
 
 ## Quick start
 
 ### 1 · Play an example
 
-Grab any file from [`examples/`](examples/README.md) and double-click it — or open it in
-VSC Player. They are single files; open one in your editor to see how readable they are.
+Open the **[Web Player](https://matinsizen.github.io/vsc-video-format/player.html)** and
+click any example chip — or grab a file from
+[`examples/`](examples/README.md) and drop it onto the player. They are single files; open
+one in your editor to see how readable they are.
 
 ### 2 · Author a minimal document
 
@@ -172,6 +177,7 @@ randomness (`vsc.util.seededRandom`), and register audio via
 ```bash
 npx @vsc/agent-mcp validate my-video.vsc     # coded diagnostics with hints
 npx @vsc/agent-mcp execute  my-video.vsc     # headless smoke run
+npx @vsc/agent-mcp preview  my-video.vsc     # instant browser preview — no render needed
 npx @vsc/agent-mcp render   my-video.vsc --out my-video.mp4   # frame-exact MP4
 ```
 
@@ -211,12 +217,12 @@ versioned spec with a compatibility policy.
 | [Rendering to MP4](docs/render-html-to-mp4.md) | The export pipeline, all entry points |
 | [AI agents & videos](docs/agents.md) | Agent workflow, tools, installation |
 | [MCP integration](docs/mcp-integration.md) | Client configs, handshake, env vars |
-| [Player guide](docs/player.md) | Install, usage, Windows integration, shortcuts |
+| [Player guide](docs/player.md) | Web Player + desktop from source, usage, shortcuts |
 | [Architecture](docs/architecture.md) | Boundaries, isolation model, data flow |
-| [Build instructions](docs/build.md) | From source, packaging, verification |
+| [Build instructions](docs/build.md) | From source, verification |
 | [Troubleshooting](docs/troubleshooting.md) | Common issues + fixes |
 | [Implementation status](docs/IMPLEMENTATION-STATUS.md) | ✅ completed · 🟡 partial · ⬜ planned — the honest ledger |
-| [Docs site](docs/site/index.html) | SEO pages (deployed via GitHub Pages) |
+| [Docs site](https://matinsizen.github.io/vsc-video-format/) | SEO pages + Web Player (GitHub Pages) |
 
 ## Examples
 
@@ -238,22 +244,21 @@ Full renders of every example ship as MP4s in each [Release](https://github.com/
   runtime clock (simulated browser + real Chromium), MCP stdio handshake e2e, headless
   render e2e with ffprobe assertions, and a **real Electron Player smoke test** (opens a
   document, exports VP9, verifies duration is *exactly* correct).
-- **CI**: Node 20/22/24 matrix, size budgets, examples validation, and a Windows job that
-  silent-installs the built installer and verifies the `.vsc` registry association.
-- **Size discipline**: Agent package ≤ 10 MB, Player installer ≤ 10 MB — enforced by
-  `npm run verify:sizes` before every release. Documents and videos: no limits, by design.
+- **CI**: Node 20/22 matrix, size budgets and examples validation on every push.
+- **Size discipline**: Agent package ≤ 10 MB — enforced by `npm run verify:sizes` before
+  every release. Documents and videos: no limits, by design.
 - Every advertised feature is traceable in
   [docs/IMPLEMENTATION-STATUS.md](docs/IMPLEMENTATION-STATUS.md) — completed, partial,
   or planned, nothing in between.
 
 ## Roadmap
 
-1. **macOS & Linux packages** for the Player (both platforms run from source today).
-2. **Signed installers** (Authenticode) and an auto-update channel.
-3. **Format v1.x extensions**: per-asset lazy decryption, multi-channel audio, subtitle tracks.
-4. **npm publication** of `@vsc/core` / `@vsc/agent-mcp` with docs-site hosting.
-5. **Player UI captures** for the README (desktop screenshots/GIFs).
-6. WebGPU-specific test coverage.
+1. **Web Player upgrades**: transport controls over the document clock (play/pause/seek),
+   an installable offline PWA, and shareable `?src=` links to raw documents.
+2. **Format v1.x extensions**: per-asset lazy decryption, multi-channel audio, subtitle tracks.
+3. **npm publication** of `@vsc/core` / `@vsc/agent-mcp`.
+4. **Player UI captures** for the README (desktop screenshots/GIFs).
+5. WebGPU-specific test coverage.
 
 ## Contributing
 

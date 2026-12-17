@@ -10,6 +10,7 @@
  *   vsc-agent fix <file>
  *   vsc-agent execute <file> [--seconds 1]
  *   vsc-agent screenshot <file> --time 2 --out frame.png
+ *   vsc-agent preview <file> [--out preview.html]   instant browser preview
  *   vsc-agent render <file> --out video.mp4 [--quality good]
  *   vsc-agent environment
  */
@@ -84,6 +85,16 @@ async function main() {
       process.exitCode = result.ok === false ? 2 : 0;
       break;
     }
+    case "preview": {
+      if (!file) return usage("preview <file> [--out watch-me.html]");
+      const result = await callTool("vsc_preview", {
+        path: file,
+        outPath: argValue("--out", rest)
+      });
+      console.log(JSON.stringify(result, null, 2));
+      process.exitCode = result.ok === false ? 2 : 0;
+      break;
+    }
     case "render": {
       if (!file) return usage("render <file> --out video.mp4 [--format mp4|webm] [--quality draft|good|high] [--duration S] [--width W] [--height H] [--frame-rate N]");
       const result = await callTool("vsc_render", {
@@ -124,6 +135,7 @@ function usage(cmd) {
       "  fix <file>                     auto-repair common issues",
       "  execute <file> [--seconds 1]   headless smoke run",
       "  screenshot <file> [--time T]   deterministic frame capture",
+      "  preview <file> [--out f.html]  instant browser preview (no render)",
       "  render <file> --out video.mp4  deterministic video export",
       "  environment                    browser/ffmpeg availability"
     ].join("\n")

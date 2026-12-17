@@ -1,48 +1,34 @@
-# VSC Player — Installation, Usage and Windows Integration
+# VSC Player — Web Player, Desktop (from Source) and Usage
 
-**VSC Player** is a desktop application that opens, executes, previews and renders `.vsc`
-documents. It is powered by a full Chromium engine (Electron) — documents run with all
-modern web capabilities, in a sandbox, with no network access. It is **not an editor**:
-documents are created and modified in editors/agents; the Player executes them.
+**VSC Player** opens, executes, previews and renders `.vsc`
+documents. Documents run with all modern web capabilities, in a sandbox, with no network
+access. There are two ways to play a document:
 
-## Install (Windows)
-
-1. Download `VSC-Player-Setup-<version>.exe` from the repository's
-   [Releases](https://github.com/matinsizen/vsc-video-format/releases) page.
-2. Run it. The setup wizard lets you choose the install folder and creates shortcuts.
-3. Done. The installer:
-   - associates **`.vsc`** with VSC Player (double-click a `.vsc` file to play it),
-   - registers a dedicated document icon and application identity,
-   - registers a clean uninstaller that removes the association.
-
-The installer is a bootstrap package (≤ 10 MB): the Chromium runtime is downloaded during
-installation and shown as progress. Verify checksums from `SHA256SUMS.txt`:
-
-```powershell
-Get-FileHash VSC-Player-Setup-1.0.0.exe -Algorithm SHA256
-```
-
-> Status note: releases are produced by CI (GitHub Actions on a Windows runner, with an
-> automated silent-install + file-association smoke test). See
-> [IMPLEMENTATION-STATUS.md](IMPLEMENTATION-STATUS.md) for exactly what is verified where.
-
-## Install (development / other platforms)
+1. **Web Player — nothing to install.** Open
+   [player.html on GitHub Pages](https://matinsizen.github.io/vsc-video-format/player.html),
+   drag a `.vsc` file onto it (or click through to the file dialog) and it plays in a
+   sandboxed iframe — no upload, no network, fully offline-capable once the page is loaded.
+   The seven example documents are one click away.
+2. **Desktop Player — from source.** The Electron/Chromium desktop runtime adds keyboard
+   transport, timeline scrubbing, presentation mode and frame-exact MP4/WebM export:
 
 ```bash
 git clone https://github.com/matinsizen/vsc-video-format
-cd vsc
+cd vsc-video-format
 npm install
 npm run player:start              # runs the Player from source (Electron)
 ```
 
-Linux/macOS run from source today; packaged installers are produced for Windows first
-(see the roadmap in the README).
+> There is no packaged installer by design: documents are plain HTML — the Web Player
+> covers "double-click to watch", and the desktop runtime is a developer tool that lives
+> in the repository. See [IMPLEMENTATION-STATUS.md](IMPLEMENTATION-STATUS.md) for exactly
+> what is verified where.
 
 ## Using the Player
 
 | Action | How |
 | --- | --- |
-| Open | Double-click a `.vsc` file, drag it into the window, `Ctrl+O`, or the welcome screen |
+| Open | Drag it into the window, `Ctrl+O`, or the welcome screen (Web Player: drag & drop or file picker) |
 | Play / Pause | `Space` or the transport button (documents with the runtime clock) |
 | Restart | `R` |
 | Seek | Click/drag the timeline (timed documents) |

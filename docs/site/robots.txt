@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://matinsizen.github.io/vsc/sitemap.xml

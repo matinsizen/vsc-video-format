@@ -34,8 +34,7 @@ Before opening a PR:
    plus a row in the spec's diagnostics table.
 4. **Honesty.** New features must be reflected in `docs/IMPLEMENTATION-STATUS.md`
    (completed / partial / planned). Do not document what does not exist.
-5. **Size budgets.** `npm run verify:sizes` — the Agent package and Player installer
-   stay ≤ 10 MB.
+5. **Size budgets.** `npm run verify:sizes` — the Agent package stays ≤ 10 MB.
 6. **Self-containment.** Runtime dependencies must not reach the network.
 
 ## Commit style

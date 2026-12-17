@@ -1,8 +1,9 @@
 /**
  * Verify distribution size budgets (release policy §19).
  *   - VSC Agent Plugin package: ≤ 10 MB
- *   - VSC Player installer:     ≤ 10 MB
  * Documents and rendered videos have no size restriction by design.
+ * (The Windows installer was retired — documents play in the browser-based
+ * Web Player; the desktop Player runs from source.)
  * Exits non-zero (failing the release) if any budget is exceeded.
  */
 import { existsSync, readdirSync, statSync, readFileSync } from "node:fs";
@@ -13,8 +14,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LIMIT = 10 * 1024 * 1024;
 
 const targets = [
-  { label: "VSC Agent Plugin", dir: join(ROOT, "packages", "agent", "dist"), patterns: [/\.zip$/] },
-  { label: "VSC Player installer", dir: join(ROOT, "packages", "player", "dist"), patterns: [/Setup-.*\.exe$/i] }
+  { label: "VSC Agent Plugin", dir: join(ROOT, "packages", "agent", "dist"), patterns: [/\.zip$/] }
 ];
 
 let failures = 0;
@@ -46,7 +46,7 @@ for (const [label, file, size, verdict] of rows) {
   console.log(`${label.padEnd(20)} ${String(file).padEnd(36)} ${size.padEnd(10)} ${verdict}`);
 }
 console.log("=".repeat(70));
-console.log(`Budget: 10.00 MB per distributable (Player installer + Agent Plugin).`);
+console.log(`Budget: 10.00 MB per distributable (Agent Plugin).`);
 
 if (failures > 0) {
   console.error(`\nFAIL: ${failures} artifact(s) missing or over budget.`);

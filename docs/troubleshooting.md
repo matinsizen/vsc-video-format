@@ -71,10 +71,12 @@ Each diagnostic has a code — look it up in the
 | VSC020 | external reference — embed the resource or accept `extended` mode consciously |
 | VSC030 | runtime shim missing — `vsc_fix` or `edit.injectRuntime()` |
 
-## Windows: double-clicking a `.vsc` file opens the wrong app
+## Playing a `.vsc` file on Windows / any OS
 
-After installing VSC Player, right-click the file → *Open with* → *Choose another app* →
-**VSC Player** → tick *Always*. The installer registers the association; upgrades keep it.
+There is no installer and no file association to fix: open the
+[Web Player](https://matinsizen.github.io/vsc-video-format/player.html) in your browser and
+drag the file onto it — or run the desktop Player from source (`npm run player:start`) and
+drag it into the window.
 
 ## Player shows "Document renderer gone"
 

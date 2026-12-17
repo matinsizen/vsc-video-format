@@ -10,11 +10,11 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
-const OUT = join(ROOT, "docs", "site");
+const OUT = join(ROOT, "docs");
 mkdirSync(OUT, { recursive: true });
 
-// Canonical URL is filled by Pages deployment; use a relative-friendly placeholder
-const CANON = "https://matinsizen.github.io/vsc/";
+// GitHub Pages serves this repository's /docs directory on main
+const CANON = "https://matinsizen.github.io/vsc-video-format/";
 
 const CSS = `
 :root{--ink:#0b1020;--ink2:#121a3a;--line:#263159;--text:#eef2ff;--muted:#8ea0d0;--accent:#6366f1;--accent2:#22d3ee}
@@ -103,6 +103,7 @@ ${JSON.stringify({
 <header class="site"><div class="wrap">
   <a class="logo" href="index.html">${LOGO_SVG}<span>VSC</span></a>
   <nav class="top">
+    <a href="player.html" style="color:var(--accent2);font-weight:700">Web Player</a>
     <a href="what-is-vsc.html">What is VSC</a>
     <a href="render-html-to-mp4.html">Render to MP4</a>
     <a href="ai-agents-video.html">AI Agents</a>
@@ -140,12 +141,12 @@ page({
   3D scenes, data stories, interactive documents and video-like content. Files are plain, readable
   HTML — fully self-contained, fully inspectable, renderable to standard video, and agent-friendly.</p>
   <div class="cta">
-    <a class="btn primary" href="https://github.com/matinsizen/vsc-video-format/releases">Get VSC Player</a>
+    <a class="btn primary" href="player.html">▶ Open the Web Player</a>
     <a class="btn ghost" href="what-is-vsc.html">What is VSC?</a>
     <a class="btn ghost" href="ai-agents-video.html">For AI agents</a>
   </div>
   <div class="badges">
-    <span class="badge">MIT licensed</span><span class="badge">MCP 2024-11-05</span><span class="badge">MP4 · WebM export</span><span class="badge">Chromium runtime</span><span class="badge">≤ 10 MB installers</span>
+    <span class="badge">MIT licensed</span><span class="badge">MCP 2024-11-05</span><span class="badge">MP4 · WebM export</span><span class="badge">Runs in your browser</span><span class="badge">No install needed</span>
   </div>
 </div></div>
 
@@ -155,25 +156,25 @@ page({
     <div class="card"><h3>📘 VSC Format</h3><p>A <code>.vsc</code> file is UTF-8 HTML with a small manifest,
     an embedded asset registry (with SHA-256 integrity and gzip compression) and an embedded runtime.
     No proprietary language, no compiler, no asset folders — it runs in any browser.</p></div>
-    <div class="card"><h3>▶️ VSC Player</h3><p>A dedicated desktop runtime powered by Chromium. Sandbox and strict CSP
-    keep documents isolated with zero network access. Export any document to
-    <strong>MP4 or WebM</strong> — offscreen, at the exact target resolution, frame by frame.</p></div>
-    <div class="card"><h3>🤖 VSC Agent Plugin</h3><p>Twelve MCP tools that turn any AI coding agent into a visual studio:
-    create, validate, edit, execute, screenshot and render — headless, deterministic, with coded diagnostics.</p></div>
+    <div class="card"><h3>▶️ VSC Player</h3><p>Runs documents in a sandbox with zero network access —
+    right in your browser via the <a href="player.html">Web Player</a>, or as a desktop runtime
+    (Electron/Chromium) from source. Export any document to <strong>MP4 or WebM</strong> —
+    offscreen, at the exact target resolution, frame by frame.</p></div>
+    <div class="card"><h3>🤖 VSC Agent Plugin</h3><p>Thirteen MCP tools that turn any AI coding agent into a visual studio:
+    create, validate, edit, preview, execute, screenshot and render — headless, deterministic, with coded diagnostics.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
   <h2>See it running</h2>
-  <p>Real frames from real <code>.vsc</code> documents (captured deterministically by the render pipeline):</p>
-  <div class="grid">
+  <p>Real frames from real <code>.vsc</code> documents (captured deterministically by the render pipeline):</p>  <div class="grid">
     <div><img class="preview" src="preview/01-hello-vsc.png" alt="Preview of the Hello VSC intro animation document"></div>
     <div><img class="preview" src="preview/02-particle-flow.png" alt="Preview of the particle flow field canvas document"></div>
     <div><img class="preview" src="preview/04-nebula-webgl.png" alt="Preview of the raymarched WebGL nebula document"></div>
     <div><img class="preview" src="preview/05-soundwave.png" alt="Preview of the synthesized audio waveform document"></div>
   </div>
-  <p>Each example is one file you can open in a text editor. Downloads live in the
-  <a href="https://github.com/matinsizen/vsc-video-format/tree/main/examples">examples directory</a>.</p>
+  <p>Each example is one file you can open in a text editor — or
+  <a href="player.html">play it right now in the Web Player</a>.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -287,22 +288,23 @@ page({
   path: "ai-agents-video.html",
   title: "AI Agent Video Generation — MCP Server & Tools | VSC Agent Plugin",
   description:
-    "The VSC Agent Plugin gives AI coding agents 12 MCP tools to create, validate, edit, execute and render self-contained .vsc video documents — the complete agent workflow, headless.",
+    "The VSC Agent Plugin gives AI coding agents 13 MCP tools to create, validate, edit, preview, execute and render self-contained .vsc video documents — the complete agent workflow, headless.",
   keywords: "ai agent video generation, mcp video tools, mcp server video, ai video tools, agent-driven video production",
   breadcrumb: '<a href="index.html">VSC</a> › AI Agents',
   body: `<div class="wrap">
   <h1>AI agents that create and render videos</h1>
   <p>Agents write code well; they cannot hand-edit pixels. VSC makes code the source of truth
   for video — and the <strong>VSC Agent Plugin</strong> exposes the whole pipeline as MCP tools.</p>
-  <h2>The 12 tools</h2>
+  <h2>The 13 tools</h2>
   <div class="grid">
     <div class="card"><h3>Create & understand</h3><p><code>vsc_create</code>, <code>vsc_read</code>,
     <code>vsc_inspect</code>, <code>vsc_validate</code> — schema-driven creation and coded diagnostics.</p></div>
     <div class="card"><h3>Edit & embed</h3><p><code>vsc_edit</code> (targeted span edits),
     <code>vsc_asset_add</code> / <code>vsc_asset_extract</code> — iterate without regenerating.</p></div>
-    <div class="card"><h3>Verify & render</h3><p><code>vsc_execute</code> (headless smoke run),
-    <code>vsc_screenshot</code> (deterministic frame), <code>vsc_render</code> (MP4/WebM),
-    <code>vsc_fix</code>, <code>vsc_environment</code>.</p></div>
+    <div class="card"><h3>Preview, verify & render</h3><p><code>vsc_preview</code> (open in any browser —
+    no render needed), <code>vsc_execute</code> (headless smoke run), <code>vsc_screenshot</code>
+    (deterministic frame), <code>vsc_render</code> (MP4/WebM), <code>vsc_fix</code>,
+    <code>vsc_environment</code>.</p></div>
   </div>
   <h2>The workflow</h2>
   <pre><code>user request
@@ -311,6 +313,7 @@ page({
  → vsc_execute           (catch runtime errors early)
  → vsc_screenshot t=…    (self-review the look)
  → vsc_edit              (iterate on style/script)
+ → vsc_preview           (instant playable preview — no render required)
  → vsc_render            (frame-exact MP4/WebM)
  → deliver</code></pre>
   <h2>Wire it up</h2>
@@ -380,38 +383,206 @@ page({
 /* --------------------------------------------- install */
 page({
   path: "player-install.html",
-  title: "VSC Player Installation — Windows Installer, .vsc File Association",
+  title: "VSC Player — Open .vsc Files in Your Browser (Web Player) or Desktop",
   description:
-    "Install VSC Player on Windows: bootstrap installer (≤10 MB), .vsc file association, dedicated icons, keyboard-driven playback, deterministic video export. Development setup on any OS.",
-  keywords: "vsc player installation, vsc file association, open vsc file, single file video player, document player download",
-  breadcrumb: '<a href="index.html">VSC</a> › Install',
+    "Open and play .vsc documents instantly in your browser with the VSC Web Player — no install, sandboxed, offline. Or run the Electron/Chromium desktop player from source with frame-exact MP4/WebM export.",
+  keywords: "open vsc file, vsc player online, html visual document player, single file video player, vsc file association",
+  breadcrumb: '<a href="index.html">VSC</a> › Player',
   body: `<div class="wrap">
-  <h1>Install VSC Player</h1>
-  <h2>Windows</h2>
-  <ol>
-    <li>Download <code>VSC-Player-Setup-1.0.0.exe</code> from
-        <a href="https://github.com/matinsizen/vsc-video-format/releases">Releases</a> and verify the SHA-256.</li>
-    <li>Run the setup — it downloads the Chromium runtime during installation (shown as progress).</li>
-    <li>Double-click any <code>.vsc</code> file: it opens in VSC Player with a dedicated document icon.</li>
-  </ol>
-  <p>The uninstaller removes the association cleanly.</p>
-  <h2>macOS / Linux (from source)</h2>
-  <pre><code>git clone https://github.com/matinsizen/vsc-video-format &amp;&amp; cd vsc
+  <h1>VSC Player — in your browser, or from source</h1>
+  <p>The fastest way to watch a <code>.vsc</code> document is the <strong>Web Player</strong>:
+  nothing to install, nothing to download — the document runs right here, sandboxed, in your browser.</p>
+  <p><a class="btn primary" href="player.html">▶ Open the Web Player</a></p>
+  <h2>Load a document</h2>
+  <ul>
+    <li>Drag a <code>.vsc</code> file onto the player, or pick one with the file dialog.</li>
+    <li>Or play the built-in examples (from <code>01-hello-vsc</code> to <code>07-agent-showcase</code>) with one click.</li>
+    <li>The document never leaves your browser — no upload, no network, fully offline.</li>
+  </ul>
+  <h2>Desktop player (from source)</h2>
+  <p>The Electron/Chromium desktop runtime — keyboard transport, fullscreen presentation mode and
+  frame-exact MP4/WebM export — runs on any OS directly from the repository:</p>
+  <pre><code>git clone https://github.com/matinsizen/vsc-video-format &amp;&amp; cd vsc-video-format
 npm install
 npm run player:start</code></pre>
-  <h2>Using the Player</h2>
+  <h2>Using the desktop Player</h2>
   <ul>
     <li><code>Space</code> play/pause · <code>R</code> restart · <code>←/→</code> seek · <code>F11</code> presentation</li>
     <li><code>Ctrl+E</code> export — MP4/WebM at any resolution, frame-exact</li>
-    <li><code>Ctrl+O</code> open · drag &amp; drop · double-click via file association</li>
+    <li><code>Ctrl+O</code> open · drag &amp; drop</li>
   </ul>
-  <p>Documents run sandboxed with a strict CSP: no network, no Node, no filesystem —
+  <p>Documents run sandboxed with a strict CSP in both players: no network, no Node, no filesystem —
   just the document, executing like a browser tab.</p>
 </div>`
 });
 
+/* --------------------------------------------- web player */
+page({
+  path: "player.html",
+  title: "VSC Web Player — Play .vsc Documents in Your Browser, No Install",
+  description:
+    "Open and play self-contained .vsc visual documents right in your browser: drag & drop or pick a file, or run the built-in examples. Sandboxed iframe, no upload, no network, fully offline.",
+  keywords: "vsc web player, play vsc file online, html animation player, single file video player, browser document player",
+  breadcrumb: '<a href="index.html">VSC</a> › Web Player',
+  body: String.raw`<div class="wrap">
+  <h1>▶ VSC Web Player</h1>
+  <p class="sub">Drop a <code>.vsc</code> document below — it runs sandboxed in your browser.
+  No install, no upload, no network. Or start from the built-in examples:</p>
+  <style>
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+    .chip{border:1px solid var(--line);background:var(--ink2);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;font-family:inherit}
+    .chip:hover{color:var(--text);border-color:var(--accent)}
+    .dropzone{border:2px dashed var(--line);border-radius:14px;padding:clamp(22px,5vw,40px);text-align:center;color:var(--muted);margin:14px 0;cursor:pointer;transition:border-color .15s,background .15s}
+    .dropzone:hover,.dropzone.over{border-color:var(--accent);background:rgba(99,102,241,.07)}
+    .playerbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 10px}
+    .pbtn{border:1px solid var(--line);background:var(--ink2);color:var(--text);border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+    .pbtn:hover{border-color:var(--accent)}
+    .pbtn.warn{color:#fca5a5}
+    .stagebox{position:relative;background:#05070f;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    .stagebox iframe{width:100%;height:100%;border:0;display:block;background:#05070f}
+    .stagebox.ar{aspect-ratio:16/9}
+    .infolist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;margin:16px 0}
+    .infoitem{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+    .infoitem b{display:block;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+    .diag{font-size:14px;border-radius:10px;padding:10px 14px;margin:8px 0;border:1px solid var(--line)}
+    .diag.err{border-color:#7f1d1d;background:rgba(127,29,29,.15);color:#fecaca}
+    .diag.warn{border-color:#78350f;background:rgba(120,53,15,.13);color:#fcd34d}
+    .diag.ok{border-color:#14532d;background:rgba(20,83,45,.15);color:#bbf7d0}
+    .hidden{display:none}
+  </style>
+  <div class="chips" id="demoChips"></div>
+  <div class="dropzone" id="drop">
+    <strong>Drop a .vsc file here</strong><br>or click to choose one from your device — nothing is uploaded.
+    <input type="file" id="pick" accept=".vsc,text/html" style="display:none">
+  </div>
+  <div id="diag"></div>
+  <div class="playerbar hidden" id="bar">
+    <button class="pbtn" id="btnRun">↻ Run again</button>
+    <button class="pbtn warn" id="btnStop">■ Stop</button>
+    <button class="pbtn" id="btnFs">⛶ Fullscreen</button>
+    <span style="color:var(--muted);font-size:13.5px" id="loadedName"></span>
+  </div>
+  <div class="stagebox ar hidden" id="stage"><iframe id="frame" title="VSC document preview" sandbox="allow-scripts allow-pointer-lock allow-modals allow-popups-to-escape-sandbox"></iframe></div>
+  <div class="infolist hidden" id="info"></div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:14px">This is a <strong>live preview</strong> — the
+  document's real HTML/CSS/JS executing in a sandboxed iframe with no network access. For frame-exact
+  MP4/WebM export see <a href="render-html-to-mp4.html">rendering to video</a>. If a document uses sound,
+  click once inside the frame (browser autoplay rules).</p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var DEMOS = ["01-hello-vsc","02-particle-flow","03-typography-reel","04-nebula-webgl","05-soundwave","06-interactive-dashboard","07-agent-showcase"];
+  var current = null, currentName = "";
+  var frame = document.getElementById("frame");
+  var stage = document.getElementById("stage");
+  var bar = document.getElementById("bar");
+  var info = document.getElementById("info");
+  var diag = document.getElementById("diag");
+  var drop = document.getElementById("drop");
+  var pick = document.getElementById("pick");
+  function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt) e.textContent = txt; return e; }
+  function clearDiag(){ diag.innerHTML = ""; }
+  function addDiag(cls, txt){ var d = el("div", "diag " + cls); d.textContent = txt; diag.appendChild(d); }
+  function parseManifest(src){
+    var m = src.match(/<script[^>]*type="application\/vnd\.vsc\.manifest\+json"[^>]*>([\s\S]*?)<\/script>/i);
+    if(!m) return { error: "No VSC manifest found — this does not look like a .vsc document (it may still play as plain HTML)." };
+    try { return { manifest: JSON.parse(m[1]) }; }
+    catch(e){ return { error: "Manifest is not valid JSON: " + e.message }; }
+  }
+  function quickChecks(src, mf){
+    var out = [];
+    if(!mf || !mf.vsc || typeof mf.vsc.format !== "number"){
+      out.push(["err","VSC001 — missing or malformed manifest header."]);
+    } else if(mf.vsc.format > 1){
+      out.push(["err","VSC004 — format version " + mf.vsc.format + " is newer than this player supports (v1)."]);
+    }
+    if(src.indexOf('id="vsc-runtime"') === -1) out.push(["warn","VSC030 — runtime shim missing; transport keys may not work."]);
+    var ext = src.match(/(?:src|href|poster)\s*=\s*["']https?:\/\/|url\(\s*https?:\/\/|fetch\(\s*["']https?:/ig);
+    if(ext) out.push(["warn","VSC020 — " + ext.length + " external reference(s) found; the sandbox blocks network access, so they will fail."]);
+    return out;
+  }
+  function loadSource(src, name){
+    current = src; currentName = name;
+    clearDiag();
+    var pm = parseManifest(src);
+    var mf = pm.manifest || null;
+    if(pm.error) addDiag("warn", pm.error);
+    var issues = quickChecks(src, mf);
+    for(var i = 0; i < issues.length; i++) addDiag(issues[i][0], issues[i][1]);
+    if(!issues.some(function(x){ return x[0] === "err"; })){
+      addDiag("ok", "Loaded \u201C" + (mf && mf.title ? mf.title : name) + "\u201D — running in a sandboxed iframe (no network, no storage).");
+    }
+    info.innerHTML = "";
+    var fields = [
+      ["Title", mf && mf.title],
+      ["Author", mf && mf.author],
+      ["Size", mf && (mf.width + " \u00D7 " + mf.height + (mf.responsive ? " (responsive)" : ""))],
+      ["Duration", mf && (mf.duration == null ? "live / interactive" : mf.duration + " s @ " + (mf.frameRate || 60) + " fps")],
+      ["Capabilities", mf && (mf.capabilities || []).join(", ")],
+      ["File", name]
+    ];
+    for(var j = 0; j < fields.length; j++){
+      if(!fields[j][1]) continue;
+      var box = el("div","infoitem");
+      box.appendChild(el("b", null, fields[j][0]));
+      box.appendChild(document.createTextNode(String(fields[j][1])));
+      info.appendChild(box);
+    }
+    info.classList.remove("hidden");
+    bar.classList.remove("hidden");
+    stage.classList.remove("hidden");
+    if(mf && mf.width && mf.height){
+      stage.classList.remove("ar");
+      stage.style.aspectRatio = mf.width + " / " + mf.height;
+    } else {
+      stage.classList.add("ar");
+      stage.style.aspectRatio = "";
+    }
+    run();
+    window.scrollTo({ top: Math.max(0, stage.offsetTop - 80), behavior: "smooth" });
+  }
+  function run(){ if(current) frame.srcdoc = current; }
+  function stop(){ frame.removeAttribute("srcdoc"); frame.src = "about:blank"; }
+  DEMOS.forEach(function(name){
+    var chip = el("button", "chip", name.replace(/-/g, " "));
+    chip.addEventListener("click", function(){ loadDemo(name); });
+    document.getElementById("demoChips").appendChild(chip);
+  });
+  function loadDemo(name){
+    fetch("examples/" + name + ".vsc")
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function(t){ loadSource(t, name + ".vsc"); })
+      .catch(function(e){ clearDiag(); addDiag("err", "Could not load example: " + e.message); });
+  }
+  function loadFile(f){
+    if(!f) return;
+    f.text().then(function(t){ loadSource(t, f.name); });
+  }
+  drop.addEventListener("click", function(){ pick.click(); });
+  pick.addEventListener("change", function(){ loadFile(pick.files && pick.files[0]); });
+  ["dragover","dragenter"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave","dragend"].forEach(function(ev){
+    drop.addEventListener(ev, function(){ drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    e.preventDefault(); drop.classList.remove("over");
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    loadFile(f);
+  });
+  document.getElementById("btnRun").addEventListener("click", run);
+  document.getElementById("btnStop").addEventListener("click", stop);
+  document.getElementById("btnFs").addEventListener("click", function(){
+    if(stage.requestFullscreen) stage.requestFullscreen();
+  });
+})();
+</script>`
+});
+
 /* --------------------------------------------- sitemap + robots */
-const PAGES = ["", "what-is-vsc.html", "render-html-to-mp4.html", "ai-agents-video.html", "format-spec.html", "player-install.html"];
+const PAGES = ["", "player.html", "what-is-vsc.html", "render-html-to-mp4.html", "ai-agents-video.html", "format-spec.html", "player-install.html"];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${PAGES.map((p) => `  <url><loc>${CANON}${p}</loc><changefreq>weekly</changefreq><priority>${p === "" ? "1.0" : "0.8"}</priority></url>`).join("\n")}
@@ -425,16 +596,25 @@ writeFileSync(
 
 // copy images the pages reference
 mkdirSync(join(OUT, "assets"), { recursive: true });
-mkdirSync(join(OUT, "preview"), { recursive: true });
 if (existsSync(join(ROOT, "branding", "png", "github-preview.png"))) {
   copyFileSync(join(ROOT, "branding", "png", "github-preview.png"), join(OUT, "assets", "github-preview.png"));
 }
-const previewDir = join(ROOT, "docs", "preview");
-if (existsSync(previewDir)) {
-  for (const f of ["01-hello-vsc.png", "02-particle-flow.png", "04-nebula-webgl.png", "05-soundwave.png"]) {
-    const p = join(previewDir, f);
-    if (existsSync(p)) copyFileSync(p, join(OUT, "preview", f));
+
+// copy runnable examples next to the player (same-origin fetch)
+const EXAMPLES = [
+  "01-hello-vsc", "02-particle-flow", "03-typography-reel", "04-nebula-webgl",
+  "05-soundwave", "06-interactive-dashboard", "07-agent-showcase"
+];
+const exDir = join(ROOT, "examples");
+if (existsSync(exDir)) {
+  mkdirSync(join(OUT, "examples"), { recursive: true });
+  for (const name of EXAMPLES) {
+    const p = join(exDir, name + ".vsc");
+    if (existsSync(p)) copyFileSync(p, join(OUT, "examples", name + ".vsc"));
   }
 }
 
-console.log("SITE OK — docs/site/ + sitemap.xml + robots.txt");
+// Pages serves docs/ as-is; keep Jekyll from preprocessing the raw files
+writeFileSync(join(OUT, ".nojekyll"), "");
+
+console.log("SITE OK — docs/ (Pages root) + sitemap.xml + robots.txt + examples");
