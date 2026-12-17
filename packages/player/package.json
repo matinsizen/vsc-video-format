@@ -36,6 +36,11 @@
       "package.json"
     ],
     "asar": true,
+    "publish": {
+      "provider": "github",
+      "owner": "matinsizen",
+      "repo": "vsc-video-format"
+    },
     "win": {
       "target": [
         {
