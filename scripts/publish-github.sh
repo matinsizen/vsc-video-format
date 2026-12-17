@@ -41,6 +41,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 AUTH=(-H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28")
+UPLOADS="https://uploads.github.com"   # release assets MUST be uploaded to this host; api.github.com returns 404
 
 LOGIN="$(curl -sf "${AUTH[@]}" "$API/user" | python3 -c 'import sys,json;print(json.load(sys.stdin)["login"])')"
 case "$MODE" in
@@ -84,6 +85,8 @@ curl -s -o /dev/null -w "PUT topics: %{http_code}\n" "${AUTH[@]}" -X PUT "$API/r
   -d '{"names":'"$TOPICS"'}'
 
 echo "== social preview =="
+# NOTE: this endpoint is not part of the documented REST API — a 404 here is
+# normal; set the image manually in repo Settings → General → Social preview.
 if [[ -f branding/png/github-preview.png ]]; then
   curl -s -o /dev/null -w "POST social preview: %{http_code}\n" "${AUTH[@]}" \
     -H "Content-Type: image/png" --data-binary @branding/png/github-preview.png \
@@ -112,7 +115,7 @@ if [[ "$CODE" == "201" ]]; then
     NAME=$(basename "$f")
     echo "  uploading $NAME"
     curl -s -o /dev/null -w "    %{http_code}\n" "${AUTH[@]}" -H "Content-Type: application/octet-stream" \
-      --data-binary @"$f" "$API/repos/$FULL/releases/$REL_ID/assets?name=$NAME"
+      --data-binary @"$f" "$UPLOADS/repos/$FULL/releases/$REL_ID/assets?name=$NAME"
   done
 else
   python3 -c 'import json;d=json.load(open("/tmp/vsc_release.json"));print("ERROR:",d.get("message"))' 2>/dev/null || true
