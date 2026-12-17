@@ -18,12 +18,13 @@
     "dist:win-bootstrap": "electron-builder --win nsis-web --x64"
   },
   "devDependencies": {
-    "electron": "^33.2.0",
+    "electron": "33.4.11",
     "electron-builder": "^25.1.8"
   },
   "build": {
     "appId": "dev.vsc.player",
     "productName": "VSC Player",
+    "electronVersion": "33.4.11",
     "copyright": "Copyright © 2026 matinsizen",
     "directories": {
       "output": "dist",
@@ -47,8 +48,7 @@
           "ext": "vsc",
           "name": "VSC Document",
           "description": "VSC Visual Self-Contained Computing Document",
-          "icon": "build/vsc-doc.ico",
-          "isCursorFile": false
+          "icon": "build/vsc-doc.ico"
         }
       ]
     },
@@ -64,8 +64,7 @@
       "artifactName": "VSC-Player-Setup-${version}.${ext}"
     },
     "nsisWeb": {
-      "artifactName": "VSC-Player-Setup-${version}.${ext}",
-      "packageFiles": "VSC-Player-${version}.exe"
+      "artifactName": "VSC-Player-Setup-${version}.${ext}"
     }
   },
   "engines": {
