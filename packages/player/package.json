@@ -1,0 +1,74 @@
+{
+  "name": "@vsc/player",
+  "productName": "VSC Player",
+  "version": "1.0.0",
+  "description": "VSC Player — a dedicated Chromium-powered runtime that opens, executes, previews and renders self-contained .vsc visual computing documents.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/main/bootstrap.cjs",
+  "dependencies": {
+    "@vsc/core": "^1.0.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test:unit": "node --test test/",
+    "test:smoke": "node test/smoke.mjs",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win nsis --x64",
+    "dist:win-bootstrap": "electron-builder --win nsis-web --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "dev.vsc.player",
+    "productName": "VSC Player",
+    "copyright": "Copyright © 2026 matinsizen",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis-web",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "fileAssociations": [
+        {
+          "ext": "vsc",
+          "name": "VSC Document",
+          "description": "VSC Visual Self-Contained Computing Document",
+          "icon": "build/vsc-doc.ico",
+          "isCursorFile": false
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VSC Player",
+      "uninstallDisplayName": "VSC Player ${version}",
+      "license": "build/license.txt",
+      "artifactName": "VSC-Player-Setup-${version}.${ext}"
+    },
+    "nsisWeb": {
+      "artifactName": "VSC-Player-Setup-${version}.${ext}",
+      "packageFiles": "VSC-Player-${version}.exe"
+    }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

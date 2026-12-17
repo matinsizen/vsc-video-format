@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest an idea for the VSC ecosystem
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Area
+      options:
+        - Format / spec
+        - Player UX
+        - Agent tools
+        - Rendering / export
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe the user/agent outcome, not the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: status
+    attributes:
+      label: Checks
+      options:
+        - label: I checked the roadmap in docs/IMPLEMENTATION-STATUS.md

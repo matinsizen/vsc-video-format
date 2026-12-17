@@ -1,0 +1,38 @@
+{
+  "name": "vsc-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VSC — Visual Self-Contained Computing. Monorepo for the VSC format (@vsc/core), VSC Player (Chromium-powered desktop runtime) and VSC Agent Plugin (@vsc/agent-mcp).",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matinsizen/vsc.git"
+  },
+  "scripts": {
+    "test": "npm run test:core && npm run test:agent && npm run test:integration",
+    "test:core": "node --test \"packages/core/test/*.test.js\"",
+    "test:agent": "node --test \"packages/agent/test/*.test.mjs\"",
+    "test:integration": "node --test \"tests/*.test.mjs\"",
+    "build:icons": "node scripts/build-icons.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "build:examples": "node scripts/build-examples.mjs",
+    "generate:previews": "node scripts/generate-previews.mjs",
+    "package:agent": "node scripts/package-agent.mjs",
+    "verify:sizes": "node scripts/verify-sizes.mjs",
+    "validate:examples": "node scripts/validate-examples.mjs",
+    "player:start": "npm run start --workspace packages/player",
+    "player:test:smoke": "node packages/player/test/smoke.mjs",
+    "player:build": "npm run dist --workspace packages/player"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "sharp": "^0.35.6"
+  }
+}

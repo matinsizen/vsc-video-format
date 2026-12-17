@@ -1,0 +1,98 @@
+<!--
+  VSC ecosystem architecture diagram.
+  Shows the three components and how documents flow between them.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" width="1180" height="560" role="img" aria-label="VSC architecture">
+  <defs>
+    <linearGradient id="ac-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6C7BB8"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="560" fill="#0B1020" rx="18"/>
+  <text x="590" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#EEF2FF">VSC ecosystem — one format, three products</text>
+
+  <!-- agents column -->
+  <g transform="translate(70,110)">
+    <rect width="300" height="330" rx="16" fill="#111A3C" stroke="#2A3468"/>
+    <circle cx="52" cy="54" r="22" fill="#121A3A" stroke="#A78BFA" stroke-width="6"/>
+    <circle cx="52" cy="54" r="7" fill="#A78BFA"/>
+    <text x="92" y="62" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#EEF2FF">AI Agents</text>
+    <g font-family="system-ui, sans-serif" font-size="15" fill="#8EA0D0">
+      <text x="28" y="120">MCP client (Claude, IDE agents,</text>
+      <text x="28" y="142">CLI agents, custom frameworks)</text>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="13.5" fill="#22D3EE">
+      <text x="28" y="196">vsc_create()</text>
+      <text x="28" y="222">vsc_validate()</text>
+      <text x="28" y="248">vsc_execute()</text>
+      <text x="28" y="274">vsc_render()</text>
+      <text x="28" y="300">… 12 tools total</text>
+    </g>
+  </g>
+
+  <!-- agent plugin middle -->
+  <g transform="translate(440,110)">
+    <rect width="300" height="330" rx="16" fill="#111A3C" stroke="#6366F1" stroke-width="2"/>
+    <rect x="24" y="30" width="40" height="40" rx="10" fill="#121A3A" stroke="#6366F1" stroke-width="5"/>
+    <text x="84" y="58" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#EEF2FF">Agent Plugin</text>
+    <text x="24" y="106" font-family="system-ui, sans-serif" font-size="14" fill="#8EA0D0">@vsc/agent-mcp · stdio · ≤10 MB</text>
+    <g font-family="ui-monospace, monospace" font-size="13.5" fill="#6C7BB8">
+      <text x="24" y="150">JSON-RPC / MCP server</text>
+      <text x="24" y="176">structure-aware editing</text>
+      <text x="24" y="202">validation + diagnostics</text>
+      <text x="24" y="228">headless Chromium</text>
+      <text x="24" y="254">FFmpeg pipeline</text>
+    </g>
+    <rect x="24" y="284" width="252" height="26" rx="13" fill="#0B1020" stroke="#2A3468"/>
+    <text x="150" y="302" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#22D3EE">reads &amp; writes .vsc</text>
+  </g>
+
+  <!-- documents right -->
+  <g transform="translate(810,110)">
+    <rect width="300" height="150" rx="16" fill="#111A3C" stroke="#2A3468"/>
+    <path d="M40 36 h 74 l 26 26 v 62 a 10 10 0 0 1 -10 10 h -80 a 10 10 0 0 1 -10 -10 z" fill="#121A3A" stroke="#22D3EE" stroke-width="4"/>
+    <text x="150" y="52" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#EEF2FF">.vsc documents</text>
+    <g font-family="system-ui, sans-serif" font-size="14" fill="#8EA0D0">
+      <text x="150" y="86">single file · UTF-8 HTML</text>
+      <text x="150" y="110">inline CSS + JS · assets embedded</text>
+    </g>
+    <rect y="180" width="300" height="150" rx="16" fill="#111A3C" stroke="#2A3468"/>
+    <rect x="24" y="212" width="44" height="44" rx="12" fill="#121A3A" stroke="#22D3EE" stroke-width="5"/>
+    <text x="84" y="240" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#EEF2FF">VSC Player</text>
+    <g font-family="system-ui, sans-serif" font-size="14" fill="#8EA0D0">
+      <text x="24" y="282">Chromium runtime · sandboxed</text>
+      <text x="24" y="306">preview · playback · fullscreen</text>
+      <text x="24" y="330" fill="#22D3EE">deterministic MP4/WebM export</text>
+    </g>
+  </g>
+
+  <!-- flows -->
+  <path d="M370 275 L 434 275" stroke="#6C7BB8" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path d="M740 220 L 804 185" stroke="#6C7BB8" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M740 340 C 790 340 780 330 804 300" stroke="#6C7BB8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="402" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#6C7BB8">MCP / stdio</text>
+  <text x="768" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#6C7BB8">create / edit</text>
+  <text x="768" y="352" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#6C7BB8">render</text>
+
+  <!-- ffmpeg strip -->
+  <g transform="translate(70,478)">
+    <rect width="1040" height="54" rx="14" fill="#0E1430" stroke="#2A3468"/>
+    <rect x="20" y="16" width="150" height="22" rx="11" fill="#121A3A" stroke="#2A3468"/>
+    <text x="95" y="31" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#8EA0D0">@vsc/core</text>
+    <rect x="190" y="16" width="150" height="22" rx="11" fill="#121A3A" stroke="#2A3468"/>
+    <text x="265" y="31" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#8EA0D0">runtime shim</text>
+    <rect x="360" y="16" width="150" height="22" rx="11" fill="#121A3A" stroke="#2A3468"/>
+    <text x="435" y="31" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#8EA0D0">asset codec</text>
+    <rect x="530" y="16" width="170" height="22" rx="11" fill="#121A3A" stroke="#2A3468"/>
+    <text x="615" y="31" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#8EA0D0">deterministic clock</text>
+    <rect x="720" y="16" width="150" height="22" rx="11" fill="#121A3A" stroke="#2A3468"/>
+    <text x="795" y="31" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#8EA0D0">FFmpeg encode</text>
+    <rect x="890" y="16" width="130" height="22" rx="11" fill="url(#ac-accent)" opacity="0.9"/>
+    <text x="955" y="31" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#0B1020" font-weight="700">MP4 / WebM</text>
+  </g>
+</svg>

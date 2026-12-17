@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+release/
+*.tsbuildinfo
+
+# Electron / packaging artifacts
+packages/player/build/*.exe
+packages/player/dist/
+
+# Logs and caches
+*.log
+npm-debug.log*
+.eslintcache
+.cache/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Local credentials — NEVER commit tokens or keys
+.env
+.env.*
+*.pem
+*.key
+# The uploaded API file must never enter the repository
+api*github*.txt

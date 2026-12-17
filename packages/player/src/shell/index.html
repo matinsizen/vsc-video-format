@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VSC Player</title>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Document stage: the sandboxed document view fills the window behind this UI -->
+    <div id="stage" class="stage"></div>
+
+    <!-- Welcome / empty state -->
+    <div id="welcome" class="welcome">
+      <img src="assets/logo-mark.png" alt="VSC Player" class="welcome-logo"
+           onerror="this.style.display='none'">
+      <h1>VSC Player</h1>
+      <p class="welcome-sub">Open a self-contained <code>.vsc</code> document to play it.</p>
+      <button id="welcome-open" class="btn btn-primary">Open Document…</button>
+      <p class="welcome-hint">You can also drag a .vsc file anywhere into this window.</p>
+      <p class="welcome-hint-2">VSC documents are single files: HTML, CSS, JavaScript and every asset, embedded.
+         They run exactly like a web page — fully offline, fully inspectable.</p>
+    </div>
+
+    <!-- Title bar overlay -->
+    <header id="topbar" class="topbar chrome hidden">
+      <div class="doc-title-row">
+        <span class="brand-dot"></span>
+        <span id="doc-title" class="doc-title">VSC Player</span>
+        <span id="doc-meta" class="doc-meta"></span>
+      </div>
+    </header>
+
+    <!-- Playback controls -->
+    <footer id="controls" class="controls chrome hidden">
+      <button id="btn-play" class="ctl" title="Play / Pause (Space)" disabled>
+        <span id="icon-play" class="icon">▶</span>
+      </button>
+      <button id="btn-restart" class="ctl" title="Restart (R)" disabled>
+        <span class="icon">⟲</span>
+      </button>
+      <div id="timeline" class="timeline" title="Seek">
+        <div id="timeline-fill" class="timeline-fill"></div>
+        <div id="timeline-head" class="timeline-head"></div>
+      </div>
+      <div id="time-readout" class="time-readout">0:00 / 0:00</div>
+      <div class="spacer"></div>
+      <span id="status" class="status"></span>
+      <button id="btn-errors" class="ctl small" title="Diagnostics">
+        <span class="icon">⚑</span><span id="error-badge" class="badge hidden">0</span>
+      </button>
+      <button id="btn-export" class="ctl text" title="Export video (Ctrl+E)" disabled>Export</button>
+      <button id="btn-presentation" class="ctl" title="Presentation mode (F11)">⛶</button>
+    </footer>
+
+    <!-- Export dialog -->
+    <div id="export-dialog" class="overlay hidden">
+      <div class="dialog">
+        <h2>Export video</h2>
+        <p class="dialog-sub">Renders the document deterministically, frame by frame, at full target resolution.</p>
+
+        <div class="form-grid">
+          <label>Format</label>
+          <div class="seg" id="seg-format">
+            <button data-value="mp4" class="active">MP4 · H.264</button>
+            <button data-value="webm">WebM · VP9</button>
+          </div>
+
+          <label>Resolution</label>
+          <select id="exp-resolution"></select>
+
+          <label>Frame rate</label>
+          <select id="exp-framerate"></select>
+
+          <label>Duration (s)</label>
+          <input id="exp-duration" type="number" min="0.1" step="0.5">
+
+          <label>Quality</label>
+          <div class="seg" id="seg-quality">
+            <button data-value="draft">Draft</button>
+            <button data-value="good" class="active">Good</button>
+            <button data-value="high">High</button>
+          </div>
+
+          <label>Audio</label>
+          <label class="check-row"><input id="exp-audio" type="checkbox" checked> Include offline audio render</label>
+
+          <label>Output</label>
+          <div class="outrow">
+            <input id="exp-outpath" type="text" readonly>
+            <button id="exp-browse" class="btn">Choose…</button>
+          </div>
+        </div>
+
+        <div id="export-progress" class="progress-wrap hidden">
+          <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+          <div id="progress-text" class="progress-text">Preparing…</div>
+        </div>
+
+        <div class="dialog-actions">
+          <button id="exp-cancel" class="btn">Close</button>
+          <button id="exp-cancel-job" class="btn hidden">Cancel render</button>
+          <button id="exp-start" class="btn btn-primary">Render</button>
+        </div>
+        <div id="export-hint" class="dialog-hint"></div>
+      </div>
+    </div>
+
+    <!-- Diagnostics drawer -->
+    <aside id="errors" class="errors hidden">
+      <div class="errors-head">
+        <span>Diagnostics</span>
+        <button id="errors-clear" class="btn small">Clear</button>
+        <button id="errors-close" class="btn small">✕</button>
+      </div>
+      <div id="errors-list" class="errors-list"></div>
+    </aside>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script src="shell.js"></script>
+</body>
+</html>

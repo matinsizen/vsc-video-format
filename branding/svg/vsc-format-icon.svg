@@ -1,0 +1,31 @@
+<!--
+  VSC Format icon — a document with folded corner holding the play wedge.
+  Used for .vsc file association and format references.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="VSC Format">
+  <defs>
+    <linearGradient id="vf-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1A2148"/>
+      <stop offset="1" stop-color="#0B1020"/>
+    </linearGradient>
+    <linearGradient id="vf-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#vf-tile)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="none" stroke="#2A3468" stroke-width="2"/>
+
+  <!-- document sheet with folded corner -->
+  <path d="M150 108 H 306 L 372 174 V 404 A 20 20 0 0 1 352 424 H 170 A 20 20 0 0 1 150 404 Z"
+        fill="#121A3A" stroke="#4A5590" stroke-width="8"/>
+  <path d="M306 108 L 306 174 H 372 Z" fill="#222C5C" stroke="#4A5590" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- code chevrons -->
+  <path d="M208 250 L 184 282 L 208 314" stroke="#6366F1" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M244 250 L 268 282 L 244 314" stroke="#22D3EE" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- tiny play wedge: the pixel is a program -->
+  <path d="M300 262 L 336 282 L 300 302 Z" fill="url(#vf-accent)"/>
+</svg>

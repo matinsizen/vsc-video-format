@@ -1,0 +1,19 @@
+{
+  "name": "@vsc/core",
+  "version": "1.0.0",
+  "description": "VSC format core — parse, validate, create, edit and serialize self-contained .vsc visual computing documents.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./runtime": "./src/runtime/runtime-shim.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,60 @@
+name: Bug report
+description: Something in the VSC ecosystem does not work as documented
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - VSC Format (@vsc/core)
+        - VSC Player
+        - VSC Agent Plugin (@vsc/agent-mcp)
+        - Documentation
+        - Build / CI
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the exact diagnostics output if a tool produced one (vsc_validate / vsc-agent validate).
+      placeholder: A clear description of the problem, with console output and diagnostic codes (VSCnnn).
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. …
+        2. …
+        If possible attach a minimal .vsc document (they are single files — perfect for bug reports).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: VSC version / commit
+      placeholder: v1.0.0 or commit hash
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - macOS (Player from source)
+        - Linux
+        - CI
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I ran the latest version
+        - label: I searched existing issues
+        - label: The attached document is a minimal reproduction

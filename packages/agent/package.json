@@ -1,0 +1,39 @@
+{
+  "name": "@vsc/agent-mcp",
+  "version": "1.0.0",
+  "description": "VSC Agent Plugin — MCP server and CLI that let AI coding agents create, inspect, edit, validate, execute and render self-contained .vsc visual documents.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "vsc-agent-mcp": "./bin/vsc-agent-mcp.mjs",
+    "vsc-agent": "./bin/vsc-agent.mjs"
+  },
+  "main": "./src/server.mjs",
+  "dependencies": {
+    "@vsc/core": "^1.0.0"
+  },
+  "optionalDependencies": {
+    "puppeteer-core": "^23.11.1"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vendor",
+    "README.md",
+    "TOOLS.md"
+  ],
+  "keywords": [
+    "vsc",
+    "mcp",
+    "mcp-server",
+    "ai-agents",
+    "video-generation",
+    "video-rendering",
+    "html-video",
+    "visual-computing",
+    "developer-tools"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

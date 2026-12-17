@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VSC — Self-Contained Video & Visual Document Format (.vsc) | HTML/CSS/JS in one file</title>
+<meta name="description" content="VSC is an open single-file visual computing format: HTML, CSS, JavaScript and every asset embedded in one .vsc file. Play it in a dedicated Chromium-powered player, render it to MP4/WebM deterministically, and let AI agents build videos through MCP.">
+<meta name="keywords" content="self-contained video format, single-file video format, html video generation, mcp video tools, ai agent video">
+<link rel="canonical" href="https://matinsizen.github.io/vsc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VSC">
+<meta property="og:title" content="VSC — Self-Contained Video & Visual Document Format (.vsc) | HTML/CSS/JS in one file">
+<meta property="og:description" content="VSC is an open single-file visual computing format: HTML, CSS, JavaScript and every asset embedded in one .vsc file. Play it in a dedicated Chromium-powered player, render it to MP4/WebM deterministically, and let AI agents build videos through MCP.">
+<meta property="og:image" content="https://matinsizen.github.io/vsc/assets/github-preview.png">
+<meta property="og:url" content="https://matinsizen.github.io/vsc/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VSC — Self-Contained Video & Visual Document Format (.vsc) | HTML/CSS/JS in one file">
+<meta name="twitter:description" content="VSC is an open single-file visual computing format: HTML, CSS, JavaScript and every asset embedded in one .vsc file. Play it in a dedicated Chromium-powered player, render it to MP4/WebM deterministically, and let AI agents build videos through MCP.">
+<meta name="twitter:image" content="https://matinsizen.github.io/vsc/assets/github-preview.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23171F42'/%3E%3Cpath d='M22 26 H 32' stroke='%236366F1' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M42 38 H 32' stroke='%2322D3EE' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M26 24 L 38 32 L 26 40 Z' fill='%234F7BE8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "VSC — Visual Self-Contained Computing",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Windows 10/11 (Player), any (Node.js)",
+ "description": "VSC is an open single-file visual computing format: HTML, CSS, JavaScript and every asset embedded in one .vsc file. Play it in a dedicated Chromium-powered player, render it to MP4/WebM deterministically, and let AI agents build videos through MCP.",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "license": "https://opensource.org/licenses/MIT",
+ "url": "https://matinsizen.github.io/vsc/"
+}
+</script>
+<style>
+:root{--ink:#0b1020;--ink2:#121a3a;--line:#263159;--text:#eef2ff;--muted:#8ea0d0;--accent:#6366f1;--accent2:#22d3ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+header.site{position:sticky;top:0;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+header.site .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--text)}
+.logo svg{width:26px;height:26px}
+nav.top{margin-left:auto;display:flex;gap:clamp(10px,2vw,22px);font-size:14px;flex-wrap:wrap}
+nav.top a{color:var(--muted)}
+nav.top a:hover{color:var(--text)}
+.hero{padding:clamp(40px,8vw,88px) 0 clamp(28px,5vw,48px);background:radial-gradient(1100px 480px at 50% -8%,rgba(99,102,241,.16),transparent 60%)}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:clamp(15px,2vw,19px);max-width:760px}
+.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;font-size:15px}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+section{padding:clamp(28px,5vw,56px) 0;border-top:1px solid rgba(38,49,89,.5)}
+h2{font-size:clamp(22px,3.4vw,32px);margin:0 0 16px}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:10px 0;max-width:76ch}
+ul,ol{padding-left:22px;max-width:76ch}
+li{margin:6px 0}
+code,pre{font-family:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;font-size:.92em}
+code{background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+pre{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto}
+pre code{background:none;border:none;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin-top:0}
+.card p{color:var(--muted);font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:14px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+th{background:var(--ink2)}
+.tablewrap{overflow-x:auto}
+img.preview{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13.5px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 512 512" aria-hidden="true"><rect x="16" y="16" width="480" height="480" rx="112" fill="#171F42"/><path d="M148 168 H 236" stroke="#6366F1" stroke-width="30" stroke-linecap="round"/><path d="M148 168 V 256" stroke="#6366F1" stroke-width="30" stroke-linecap="round"/><path d="M364 344 H 276" stroke="#22D3EE" stroke-width="30" stroke-linecap="round"/><path d="M364 344 V 256" stroke="#22D3EE" stroke-width="30" stroke-linecap="round"/><path d="M226 206 L 306 256 L 226 306 Z" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs></svg><span>VSC</span></a>
+  <nav class="top">
+    <a href="what-is-vsc.html">What is VSC</a>
+    <a href="render-html-to-mp4.html">Render to MP4</a>
+    <a href="ai-agents-video.html">AI Agents</a>
+    <a href="format-spec.html">Spec</a>
+    <a href="https://github.com/matinsizen/vsc">GitHub ↗</a>
+  </nav>
+</div></header>
+<main>
+
+
+<div class="hero"><div class="wrap">
+  <h1>One file. Any visual.<br>HTML, CSS, JS — and every asset — in a single <code>.vsc</code> document.</h1>
+  <p class="sub">VSC is an open format for <strong>computational visual media</strong>: animations, simulations,
+  3D scenes, data stories, interactive documents and video-like content. Files are plain, readable
+  HTML — fully self-contained, fully inspectable, renderable to standard video, and agent-friendly.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/matinsizen/vsc/releases">Get VSC Player</a>
+    <a class="btn ghost" href="what-is-vsc.html">What is VSC?</a>
+    <a class="btn ghost" href="ai-agents-video.html">For AI agents</a>
+  </div>
+  <div class="badges">
+    <span class="badge">MIT licensed</span><span class="badge">MCP 2024-11-05</span><span class="badge">MP4 · WebM export</span><span class="badge">Chromium runtime</span><span class="badge">≤ 10 MB installers</span>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Three products, one format</h2>
+  <div class="grid">
+    <div class="card"><h3>📘 VSC Format</h3><p>A <code>.vsc</code> file is UTF-8 HTML with a small manifest,
+    an embedded asset registry (with SHA-256 integrity and gzip compression) and an embedded runtime.
+    No proprietary language, no compiler, no asset folders — it runs in any browser.</p></div>
+    <div class="card"><h3>▶️ VSC Player</h3><p>A dedicated desktop runtime powered by Chromium. Sandbox and strict CSP
+    keep documents isolated with zero network access. Export any document to
+    <strong>MP4 or WebM</strong> — offscreen, at the exact target resolution, frame by frame.</p></div>
+    <div class="card"><h3>🤖 VSC Agent Plugin</h3><p>Twelve MCP tools that turn any AI coding agent into a visual studio:
+    create, validate, edit, execute, screenshot and render — headless, deterministic, with coded diagnostics.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>See it running</h2>
+  <p>Real frames from real <code>.vsc</code> documents (captured deterministically by the render pipeline):</p>
+  <div class="grid">
+    <div><img class="preview" src="preview/01-hello-vsc.png" alt="Preview of the Hello VSC intro animation document"></div>
+    <div><img class="preview" src="preview/02-particle-flow.png" alt="Preview of the particle flow field canvas document"></div>
+    <div><img class="preview" src="preview/04-nebula-webgl.png" alt="Preview of the raymarched WebGL nebula document"></div>
+    <div><img class="preview" src="preview/05-soundwave.png" alt="Preview of the synthesized audio waveform document"></div>
+  </div>
+  <p>Each example is one file you can open in a text editor. Downloads live in the
+  <a href="https://github.com/matinsizen/vsc/tree/main/examples">examples directory</a>.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How rendering works</h2>
+  <p>VSC does not screen-record. The player drives the document's virtual clock
+  (<code>vsc.__step</code>) frame by frame in a hidden window at the <em>target</em> resolution,
+  captures every frame, and pipes them to FFmpeg. The result is deterministic: the same
+  document always produces the same frames, at 480p or 4K.
+  <a href="render-html-to-mp4.html">How HTML/JS animations become MP4 →</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Start in two minutes</h2>
+  <pre><code># validate and render an example without installing anything
+npx @vsc/agent-mcp render https://github.com/matinsizen/vsc/raw/main/examples/01-hello-vsc.vsc --out hello.mp4</code></pre>
+  <p>Or read <a href="what-is-vsc.html">What is VSC?</a> and build your first document by hand —
+  it is just HTML.</p>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  VSC — Visual Self-Contained Computing · open source under the MIT License ·
+  <a href="https://github.com/matinsizen/vsc">github.com/matinsizen/vsc</a>
+</div></footer>
+</body>
+</html>
