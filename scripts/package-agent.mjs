@@ -35,11 +35,12 @@ for (const f of ["package.json", "README.md", "TOOLS.md"]) {
   if (existsSync(join(AGENT, f))) cpSync(join(AGENT, f), join(out, f));
 }
 
-// Vendored @vsc/core (dependency-free) so the archive runs without npm install
-mkdirSync(join(out, "vendor"), { recursive: true });
-cpSync(join(CORE, "src"), join(out, "vendor", "core"), { recursive: true });
+// Vendored @vsc/core (dependency-free) placed where Node module resolution
+// finds it, so the archive runs without npm install.
+mkdirSync(join(out, "node_modules", "@vsc"), { recursive: true });
+cpSync(join(CORE, "src"), join(out, "node_modules", "@vsc", "core"), { recursive: true });
 writeFileSync(
-  join(out, "vendor", "core", "package.json"),
+  join(out, "node_modules", "@vsc", "core", "package.json"),
   JSON.stringify(
     {
       name: "@vsc/core",

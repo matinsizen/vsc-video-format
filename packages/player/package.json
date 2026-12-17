@@ -13,9 +13,9 @@
     "start": "electron .",
     "test:unit": "node --test test/",
     "test:smoke": "node test/smoke.mjs",
-    "dist": "electron-builder",
-    "dist:win": "electron-builder --win nsis --x64",
-    "dist:win-bootstrap": "electron-builder --win nsis-web --x64"
+    "dist": "electron-builder --win nsis-web --x64",
+    "dist:win": "electron-builder --win nsis-web --x64",
+    "dist:dir": "electron-builder --dir"
   },
   "devDependencies": {
     "electron": "33.4.11",
@@ -25,6 +25,7 @@
     "appId": "dev.vsc.player",
     "productName": "VSC Player",
     "electronVersion": "33.4.11",
+    "npmRebuild": false,
     "copyright": "Copyright © 2026 matinsizen",
     "directories": {
       "output": "dist",

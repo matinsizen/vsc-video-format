@@ -34,7 +34,7 @@ Legend: ✅ implemented + verified · 🟡 partial (works, with documented limit
 | Deterministic render pipeline (offscreen window, `__step`, FFmpeg, progress, cancel) | ✅ | smoke e2e: VP9 480×360, 60 frames, **exactly 2.000 s** duration |
 | Offline audio muxing | ✅ | same pipeline as agent renderer (probed audio stream) |
 | Error reporting (document console, page errors, renderer-gone) | ✅ | bridge tested in smoke |
-| **Windows installer** (NSIS bootstrap, ≤ 10 MB, runtime download) | 🟡 | config + CI build on windows-latest; silent-install + association check automated in CI; **manual QA on physical Windows machines still recommended** |
+| **Windows installer** (NSIS bootstrap, ≤ 10 MB, runtime download) | 🟡 | electron-builder config validated (cross-build from Linux reaches code signing; NSIS itself requires wine on Linux — not available in the build sandbox). **Built and silent-install-tested automatically by CI on a `windows-latest` runner** on every release tag; manual QA on physical Windows machines still recommended |
 | **`.vsc` file association + icons + uninstall** | 🟡 | declared in electron-builder config (fileAssociations) and verified by the CI registry check; not hand-tested on physical Windows |
 | macOS / Linux packaged installers | ⬜ planned | both platforms run from source today |
 | Signed binaries (Authenticode) | ⬜ planned | unsigned in v1.0.0 — documented |

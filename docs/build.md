@@ -19,6 +19,23 @@ cd vsc
 npm install          # installs all workspaces incl. Electron
 ```
 
+> **Sandboxed/locked-down npm setups:** some environments block package install
+> scripts, which prevents `app-builder-bin` (used by electron-builder) from
+> placing its native helper. If `npm run player:build` reports
+> `app-builder ENOENT`, install the helper binary manually at the version
+> electron-builder's `builder-util` expects (for electron-builder 25.1.8 that is
+> `5.0.0-alpha.10`) and copy it into every `app-builder-bin` copy:
+>
+> ```bash
+> npm i app-builder-bin@5.0.0-alpha.10 --no-save
+> find node_modules -type d -name app-builder-bin | while read d; do
+>   [ -f "$d/linux/x64/app-builder" ] || cp node_modules/app-builder-bin/linux/x64/app-builder "$d/linux/x64/"
+> done
+> ```
+>
+> This is an environment quirk, not a repository requirement — on normal setups
+> `npm install` is enough.
+
 ## Common commands
 
 ```bash
