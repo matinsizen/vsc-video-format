@@ -4,7 +4,7 @@ MCP server and CLI that let AI coding agents work directly with **VSC documents*
 (self-contained `.vsc` visual computing files): create, read, inspect, validate, edit,
 embed assets, execute headlessly, screenshot deterministically, and render to MP4/WebM.
 
-Part of the [VSC ecosystem](https://github.com/matinsizen/vsc).
+Part of the [VSC ecosystem](https://github.com/matinsizen/vsc-video-format).
 
 ## Install
 
@@ -19,7 +19,7 @@ MCP client configuration:
 ```
 
 No npm? Use the zip distribution from
-[Releases](https://github.com/matinsizen/vsc/releases) — it vendors everything:
+[Releases](https://github.com/matinsizen/vsc-video-format/releases) — it vendors everything:
 
 ```bash
 unzip vsc-agent-plugin-*.zip
@@ -57,9 +57,9 @@ vsc-agent environment
 
 ## Documentation
 
-- [How agents create and render videos](https://github.com/matinsizen/vsc/blob/main/docs/agents.md)
-- [MCP integration guide](https://github.com/matinsizen/vsc/blob/main/docs/mcp-integration.md)
-- [Format specification](https://github.com/matinsizen/vsc/blob/main/docs/spec/VSC-FORMAT-SPEC.md)
+- [How agents create and render videos](https://github.com/matinsizen/vsc-video-format/blob/main/docs/agents.md)
+- [MCP integration guide](https://github.com/matinsizen/vsc-video-format/blob/main/docs/mcp-integration.md)
+- [Format specification](https://github.com/matinsizen/vsc-video-format/blob/main/docs/spec/VSC-FORMAT-SPEC.md)
 
 MIT licensed. The package contains no telemetry, no network calls of its own, and no
 credentials.

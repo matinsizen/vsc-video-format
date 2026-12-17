@@ -8,7 +8,7 @@
 A universal, self-contained, editable, executable **visual computing & video format** —
 plus a Chromium-powered desktop Player and an MCP plugin for AI agents.
 
-[![CI](https://github.com/matinsizen/vsc/actions/workflows/ci.yml/badge.svg)](https://github.com/matinsizen/vsc/actions/workflows/ci.yml)
+[![CI](https://github.com/matinsizen/vsc-video-format/actions/workflows/ci.yml/badge.svg)](https://github.com/matinsizen/vsc-video-format/actions/workflows/ci.yml)
 ![format](https://img.shields.io/badge/format-vsc%201-blueviolet)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![size](https://img.shields.io/badge/installer%20%E2%89%A410MB-verified-success)
@@ -95,7 +95,7 @@ always produces the same output, which makes renders testable and CI-friendly.
 ### VSC Player (Windows)
 
 Download `VSC-Player-Setup-1.0.0.exe` from
-[**Releases**](https://github.com/matinsizen/vsc/releases) (≤ 10 MB bootstrap installer;
+[**Releases**](https://github.com/matinsizen/vsc-video-format/releases) (≤ 10 MB bootstrap installer;
 the Chromium runtime downloads during installation). The installer registers the `.vsc`
 file association and a dedicated document icon; the uninstaller removes them.
 
@@ -230,7 +230,7 @@ versioned spec with a compatibility policy.
 | [06-interactive-dashboard.vsc](examples/06-interactive-dashboard.vsc) | Live interactive document (hover/keys) |
 | [07-agent-showcase.vsc](examples/07-agent-showcase.vsc) | Agent-style product report animation |
 
-Full renders of every example ship as MP4s in each [Release](https://github.com/matinsizen/vsc/releases).
+Full renders of every example ship as MP4s in each [Release](https://github.com/matinsizen/vsc-video-format/releases).
 
 ## Quality & verification
 

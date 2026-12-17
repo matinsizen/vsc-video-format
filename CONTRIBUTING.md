@@ -45,7 +45,7 @@ changelog generateable.
 
 ## Reporting bugs
 
-Open a [bug report](https://github.com/matinsizen/vsc/issues/new?template=bug_report.yml)
+Open a [bug report](https://github.com/matinsizen/vsc-video-format/issues/new?template=bug_report.yml)
 with the document (or a minimal reproduction), the component, and the exact diagnostics
 output (`vsc_validate` / `vsc-agent validate`).
 

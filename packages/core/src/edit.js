@@ -193,7 +193,7 @@ export function injectRuntime(source) {
   if (parsed.runtimeBlock) return source; // already present
   const tag =
     `<script id="${RUNTIME_SCRIPT_ID}">\n` +
-    `/*! VSC Runtime (embedded) — https://github.com/matinsizen/vsc */\n` +
+    `/*! VSC Runtime (embedded) — https://github.com/matinsizen/vsc-video-format */\n` +
     `${runtimeSource()}\n` +
     `</script>\n`;
   return insertIntoHead(source, tag);

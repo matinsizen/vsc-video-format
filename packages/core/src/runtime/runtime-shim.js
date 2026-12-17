@@ -1,6 +1,6 @@
 /*!
  * VSC Runtime v1.0.0 — part of the VSC ecosystem (Visual Self-Contained Computing)
- * https://github.com/matinsizen/vsc
+ * https://github.com/matinsizen/vsc-video-format
  *
  * This shim is embedded inside VSC documents so that each document stays fully
  * self-contained. It provides:

@@ -55,4 +55,4 @@ First public release of the complete ecosystem.
 - **Added** — CI (test matrix + size budgets + Windows association test) and release
   workflow producing downloadable installers/packages/renders with checksums.
 
-[1.0.0]: https://github.com/matinsizen/vsc/releases/tag/v1.0.0
+[1.0.0]: https://github.com/matinsizen/vsc-video-format/releases/tag/v1.0.0

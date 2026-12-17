@@ -64,7 +64,7 @@ export function createDocument(options = {}) {
     `  ${manifest.title}${o.author ? ` — ${o.author}` : ""}`,
     "  VSC document (Visual Self-Contained Computing) — format 1",
     "  One file. All assets embedded. Open with VSC Player or any modern browser.",
-    "  Spec: https://github.com/matinsizen/vsc/docs/spec/VSC-FORMAT-SPEC.md",
+    "  Spec: https://github.com/matinsizen/vsc-video-format/docs/spec/VSC-FORMAT-SPEC.md",
     "-->",
     "<html" + (o.language ? ` lang="${o.language}"` : "") + ">",
     "<head>",

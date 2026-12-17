@@ -14,7 +14,7 @@
 ## Setup
 
 ```bash
-git clone https://github.com/matinsizen/vsc
+git clone https://github.com/matinsizen/vsc-video-format
 cd vsc
 npm install          # installs all workspaces incl. Electron
 ```

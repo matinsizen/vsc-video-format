@@ -107,7 +107,7 @@ ${JSON.stringify({
     <a href="render-html-to-mp4.html">Render to MP4</a>
     <a href="ai-agents-video.html">AI Agents</a>
     <a href="format-spec.html">Spec</a>
-    <a href="https://github.com/matinsizen/vsc">GitHub ↗</a>
+    <a href="https://github.com/matinsizen/vsc-video-format">GitHub ↗</a>
   </nav>
 </div></header>
 <main>
@@ -116,7 +116,7 @@ ${body}
 </main>
 <footer class="site"><div class="wrap">
   VSC — Visual Self-Contained Computing · open source under the MIT License ·
-  <a href="https://github.com/matinsizen/vsc">github.com/matinsizen/vsc</a>
+  <a href="https://github.com/matinsizen/vsc-video-format">github.com/matinsizen/vsc-video-format</a>
 </div></footer>
 </body>
 </html>`;
@@ -124,7 +124,7 @@ ${body}
   console.log("✔", path);
 }
 
-const README_LINK = "https://github.com/matinsizen/vsc#readme";
+const README_LINK = "https://github.com/matinsizen/vsc-video-format#readme";
 
 /* --------------------------------------------- index */
 page({
@@ -140,7 +140,7 @@ page({
   3D scenes, data stories, interactive documents and video-like content. Files are plain, readable
   HTML — fully self-contained, fully inspectable, renderable to standard video, and agent-friendly.</p>
   <div class="cta">
-    <a class="btn primary" href="https://github.com/matinsizen/vsc/releases">Get VSC Player</a>
+    <a class="btn primary" href="https://github.com/matinsizen/vsc-video-format/releases">Get VSC Player</a>
     <a class="btn ghost" href="what-is-vsc.html">What is VSC?</a>
     <a class="btn ghost" href="ai-agents-video.html">For AI agents</a>
   </div>
@@ -173,7 +173,7 @@ page({
     <div><img class="preview" src="preview/05-soundwave.png" alt="Preview of the synthesized audio waveform document"></div>
   </div>
   <p>Each example is one file you can open in a text editor. Downloads live in the
-  <a href="https://github.com/matinsizen/vsc/tree/main/examples">examples directory</a>.</p>
+  <a href="https://github.com/matinsizen/vsc-video-format/tree/main/examples">examples directory</a>.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -188,7 +188,7 @@ page({
 <section><div class="wrap">
   <h2>Start in two minutes</h2>
   <pre><code># validate and render an example without installing anything
-npx @vsc/agent-mcp render https://github.com/matinsizen/vsc/raw/main/examples/01-hello-vsc.vsc --out hello.mp4</code></pre>
+npx @vsc/agent-mcp render https://github.com/matinsizen/vsc-video-format/raw/main/examples/01-hello-vsc.vsc --out hello.mp4</code></pre>
   <p>Or read <a href="what-is-vsc.html">What is VSC?</a> and build your first document by hand —
   it is just HTML.</p>
 </div></section>`
@@ -228,7 +228,7 @@ page({
   </ul>
   <h2>Next steps</h2>
   <ul>
-    <li><a href="https://github.com/matinsizen/vsc/blob/main/docs/create-vsc.md">Create your first document</a></li>
+    <li><a href="https://github.com/matinsizen/vsc-video-format/blob/main/docs/create-vsc.md">Create your first document</a></li>
     <li><a href="render-html-to-mp4.html">Render an animation to MP4</a></li>
     <li><a href="format-spec.html">The full format specification</a></li>
   </ul>
@@ -278,7 +278,7 @@ FFmpeg ──► MP4 (H.264) / WebM (VP9)   + lossless offline audio</code></pre
   <p>60 fps × 10 s is exactly 600 captured frames — on any machine. The same document
   renders byte-consistently, which makes it testable, reproducible and CI-friendly.
   The full guide (including troubleshooting) lives in
-  <a href="https://github.com/matinsizen/vsc/blob/main/docs/render-html-to-mp4.md">the repository docs</a>.</p>
+  <a href="https://github.com/matinsizen/vsc-video-format/blob/main/docs/render-html-to-mp4.md">the repository docs</a>.</p>
 </div>`
 });
 
@@ -317,7 +317,7 @@ page({
   <pre><code>{ "mcpServers": { "vsc": { "command": "npx", "args": ["-y", "@vsc/agent-mcp@latest", "serve"] } } }</code></pre>
   <p>Works with any MCP-compatible client (protocol 2024-11-05 over stdio). No MCP support?
   Every tool is also a CLI command (<code>vsc-agent …</code>). Full guide:
-  <a href="https://github.com/matinsizen/vsc/blob/main/docs/mcp-integration.md">MCP integration</a>.</p>
+  <a href="https://github.com/matinsizen/vsc-video-format/blob/main/docs/mcp-integration.md">MCP integration</a>.</p>
   <h2>Honest capability reporting</h2>
   <p><code>vsc_environment</code> reports exactly which browser and FFmpeg were discovered.
   Missing pieces produce structured errors with fix hints — never silent failure, never
@@ -336,7 +336,7 @@ page({
   body: `<div class="wrap">
   <h1>VSC Format Specification — v1.0</h1>
   <p>Status: <strong>Stable</strong> · normative source:
-  <a href="https://github.com/matinsizen/vsc/blob/main/docs/spec/VSC-FORMAT-SPEC.md">VSC-FORMAT-SPEC.md</a>.
+  <a href="https://github.com/matinsizen/vsc-video-format/blob/main/docs/spec/VSC-FORMAT-SPEC.md">VSC-FORMAT-SPEC.md</a>.
   This page is the summary; the repository spec is authoritative.</p>
   <h2>Anatomy</h2>
   <pre><code>&lt;!DOCTYPE html&gt;
@@ -373,7 +373,7 @@ page({
   <h2>Diagnostics</h2>
   <p>All tooling reports coded problems (<code>VSC001</code>…<code>VSC070</code>) with fix hints —
   the full table is in the
-  <a href="https://github.com/matinsizen/vsc/blob/main/docs/spec/VSC-FORMAT-SPEC.md#10-diagnostics-codes">spec</a>.</p>
+  <a href="https://github.com/matinsizen/vsc-video-format/blob/main/docs/spec/VSC-FORMAT-SPEC.md#10-diagnostics-codes">spec</a>.</p>
 </div>`
 });
 
@@ -390,13 +390,13 @@ page({
   <h2>Windows</h2>
   <ol>
     <li>Download <code>VSC-Player-Setup-1.0.0.exe</code> from
-        <a href="https://github.com/matinsizen/vsc/releases">Releases</a> and verify the SHA-256.</li>
+        <a href="https://github.com/matinsizen/vsc-video-format/releases">Releases</a> and verify the SHA-256.</li>
     <li>Run the setup — it downloads the Chromium runtime during installation (shown as progress).</li>
     <li>Double-click any <code>.vsc</code> file: it opens in VSC Player with a dedicated document icon.</li>
   </ol>
   <p>The uninstaller removes the association cleanly.</p>
   <h2>macOS / Linux (from source)</h2>
-  <pre><code>git clone https://github.com/matinsizen/vsc &amp;&amp; cd vsc
+  <pre><code>git clone https://github.com/matinsizen/vsc-video-format &amp;&amp; cd vsc
 npm install
 npm run player:start</code></pre>
   <h2>Using the Player</h2>

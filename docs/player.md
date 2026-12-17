@@ -8,7 +8,7 @@ documents are created and modified in editors/agents; the Player executes them.
 ## Install (Windows)
 
 1. Download `VSC-Player-Setup-<version>.exe` from the repository's
-   [Releases](https://github.com/matinsizen/vsc/releases) page.
+   [Releases](https://github.com/matinsizen/vsc-video-format/releases) page.
 2. Run it. The setup wizard lets you choose the install folder and creates shortcuts.
 3. Done. The installer:
    - associates **`.vsc`** with VSC Player (double-click a `.vsc` file to play it),
@@ -29,7 +29,7 @@ Get-FileHash VSC-Player-Setup-1.0.0.exe -Algorithm SHA256
 ## Install (development / other platforms)
 
 ```bash
-git clone https://github.com/matinsizen/vsc
+git clone https://github.com/matinsizen/vsc-video-format
 cd vsc
 npm install
 npm run player:start              # runs the Player from source (Electron)

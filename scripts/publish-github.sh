@@ -6,7 +6,7 @@
 # so there are two modes:
 #
 #   1. REPO_ALREADY_EXISTS (or a token with repo-creation rights):
-#        GH_TOKEN=… ./scripts/publish-github.sh --repo matinsizen/vsc
+#        GH_TOKEN=… ./scripts/publish-github.sh --repo matinsizen/vsc-video-format
 #
 #   2. A token WITH repo-creation rights and no target yet:
 #        GH_TOKEN=… ./scripts/publish-github.sh --create --repo vsc

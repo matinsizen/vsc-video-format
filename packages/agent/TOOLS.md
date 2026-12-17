@@ -3,7 +3,7 @@
 All tools accept a JSON object and return `{ "ok": true, … }` or
 `{ "ok": false, "error": "…", "hint": "…" }`. MCP responses wrap this JSON as text
 content and set `isError` accordingly. `vscnnn` codes come from the
-[format spec's diagnostics table](https://github.com/matinsizen/vsc/blob/main/docs/spec/VSC-FORMAT-SPEC.md#10-diagnostics-codes).
+[format spec's diagnostics table](https://github.com/matinsizen/vsc-video-format/blob/main/docs/spec/VSC-FORMAT-SPEC.md#10-diagnostics-codes).
 
 ## vsc_create
 
